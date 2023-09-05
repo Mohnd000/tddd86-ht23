@@ -117,52 +117,6 @@ void rules(int neighbour,int row,int col,Grid<char> grid){
     }
     else if (neighbour >= 4 ){}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 
