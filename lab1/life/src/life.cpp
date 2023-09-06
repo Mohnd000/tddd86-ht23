@@ -1,7 +1,3 @@
-// This is the CPP file you will edit and turn in.
-// Also remove these comments here and add your own.
-// TODO: remove this comment header
-
 #include <iostream>
 #include "grid.h"
 #include "lifeutil.h"
@@ -10,13 +6,16 @@
 #include <typeinfo>
 
 
-
-
 using namespace std;
-void draw(Grid<char>& grid);
 void greating();
-void checkForX(Grid<char>& grid);
 void choices(Grid<char>& grid );
+void rules(int neighbour,int row,int col,Grid<char>& grid);
+void checkForX(Grid<char>& grid);
+void draw(Grid<char>& grid);
+
+/*
+ * huvud programmet körs här med hjälp av main.
+*/
 int main() {
 
     Grid<char> grid;
@@ -41,36 +40,25 @@ int main() {
 
     grid.resize(rows,cols);
 
-
-        for (int i = 0; i < rows; i++) {
-            getline(input,myText);
-            for (int j = 0; j < cols; j++) {
+    for (int i = 0; i < rows; i++) {
+        getline(input,myText);
+        for (int j = 0; j < cols; j++) {
             grid.set(i,j,myText[j]);
-
+        }
     }
 
-}
+    draw( grid);
 
+    choices(grid );
 
-
-
-draw( grid);
-
-
-
-choices(grid );
-
-
-
-
-
-
-cout << "Have a nice life! " <<endl;
+    cout << "Have a nice life! " <<endl;
 
     return 0;
 }
 
-
+/*
+ * En funktion som skriver ut välkommen meddelande och förklarar reglerna
+*/
 void greating(){
 
 
@@ -83,7 +71,10 @@ void greating(){
     cout << "- A cell with 4 or more neighbours dies." << endl;
 
 }
-void rules(int neighbour,int row,int col,Grid<char>& grid);
+
+/*
+ * En funktion som räknar antale grannar till varje positionen i grid
+*/
 void checkForX(Grid<char>& grid ){
 
     int neighbour=0;
@@ -112,6 +103,9 @@ Grid<char> grid1 = grid;
 }
             }}
 
+/*
+ * En funktion som byter på innehållet av cellerna i griden beroende på antal grannar en cell har
+*/
 void rules(int neighbour,int row,int col,Grid<char>& grid){
 
 
@@ -129,7 +123,9 @@ void rules(int neighbour,int row,int col,Grid<char>& grid){
     }
 }
 
-
+/*
+ * En funktion som hanterar val
+*/
 void choices(Grid<char>& grid ){
 
     string choice;
@@ -152,6 +148,9 @@ void choices(Grid<char>& grid ){
     }
 }
 
+/*
+ * En funktion som skriver ut koloni som text
+*/
 void draw(Grid<char>& grid){
 
     for (int r = 0; r < grid.numRows(); r++) {
