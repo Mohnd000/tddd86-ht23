@@ -1,3 +1,11 @@
+/*
+ * Detta är lab1.
+ * koden handlar om spelet Game of life
+ * authors; Albaraa Alsaleh, MOhannad Alaya
+ */
+
+
+
 #include <iostream>
 #include "grid.h"
 #include "lifeutil.h"
@@ -11,7 +19,7 @@ void greating();
 void choices(Grid<char>& grid );
 void rules(int neighbour,int row,int col,Grid<char>& grid);
 void checkForX(Grid<char>& grid);
-void draw(Grid<char>& grid);
+void draw(const Grid<char>& grid);
 
 /*
  * huvud programmet körs här med hjälp av main.
@@ -151,7 +159,7 @@ void choices(Grid<char>& grid ){
 /*
  * En funktion som skriver ut koloni som text
 */
-void draw(Grid<char>& grid){
+void draw(const Grid<char>& grid){
 
     for (int r = 0; r < grid.numRows(); r++) {
         if(r !=0){
