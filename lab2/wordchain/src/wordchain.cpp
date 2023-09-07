@@ -5,15 +5,18 @@
 #include <stack>
 #include <map>
 #include <cmath>
+#include <typeinfo>
+#include <vector>
+#include <algorithm>
 
 using namespace std;
 
 const string ALPHABET  = "abcdefghijklmnopqrstuvwxyz";
 
 
-void checkDict(string w1,string w2,int part);
-void wordChain(string wordOne , string wordTwo);
-map<int, string> getDict();
+bool checkDict(string w);
+void wordChain(const string& wordOne , string wordTwo);
+map< string,int> getDict();
 int findIndexOfAlphabets(char l);
 
 int main() {
@@ -35,10 +38,17 @@ int main() {
     return 0;
 }
 
-void wordChain(string wordOne , string wordTwo){
-
+void wordChain(const string& wordOne , string wordTwo){
+int wSize = wordOne.size();
+    string newWord = wordOne;
     queue<stack<string>> Q;
     stack<string> S;
+    stack<string> copyS;
+    //map<int,string> map;
+
+
+    vector<pair<string, int>> vector;
+    int indexOfWordOne =getDict().find(wordOne)->second;
     S.push(wordOne);
     Q.push(S);
 
@@ -49,7 +59,30 @@ void wordChain(string wordOne , string wordTwo){
            cout << S.top() << endl;
        }
        else {
-           checkDict( wordOne, wordTwo,getDict().size());
+           int index;
+           for (int i=0;i < wSize;i++){
+               newWord[i]= wordTwo[i];
+               if(checkDict(newWord)){
+                   index = getDict().find(newWord)->second;
+                   int difference= abs(index - indexOfWordOne);
+                   vector.push_back(make_pair(newWord,difference));
+               }
+               newWord = wordOne;
+           }
+           sort(vector.begin(),vector.end());
+
+           copyS =S;
+
+           copyS.push(vector.front().first);
+
+            Q.push(copyS);
+           vector.clear();
+
+
+
+           cout <<   Q.front().top()  << endl;
+
+           checkDict(wordOne);
        }
     }
 
@@ -61,77 +94,21 @@ void wordChain(string wordOne , string wordTwo){
     create a copy of the current chain stack
     put the neighbour word at the top of the copy stack
     add the copy stack to the end of the queue
-    42196
+    42098
 
 */
 
 }
 
+bool checkDict(string w){
 
-void checkDict(string w1,string w2,int part){
-    int length = w1.size();
-    char firstLetter = w1[0];
-    int firstLetterIndex =findIndexOfAlphabets(firstLetter) ;
-
-    if(findIndexOfAlphabets(getDict().equal_range(round(part/2)).first->second[0]) < firstLetterIndex   ){
-         checkDict( w1, w2, (part*3)/4);
+auto it = getDict().find(w);
+if (it != getDict().end()){
+    return true;
+}else{
+    return false;
+}
     }
-    else if(findIndexOfAlphabets(getDict().equal_range(round(part/2)).first->second[0]) > firstLetterIndex   ){
-         checkDict( w1, w2, part/4);
-    }
-    else if(findIndexOfAlphabets(getDict().equal_range(round(part/2)).first->second[0]) == firstLetterIndex   ){
-
-
-
-      cout <<  getDict().equal_range(1000).first->second << endl;
-            bool found = false;
-            for(int j = 1; j > length ;j++ ){
-            for(int i = round(part/2); i < part;i++ ){
-
-               if( getDict().equal_range(i).first->second == w1){
-
-                   found = true;
-
-                   cout << i << endl;
-
-               }
-
-
-
-
-            }
-            if(found == false){
-
-                for(int r = round(part/2); r > part/4 ;r-- ){
-
-                   if( getDict().equal_range(r).first->second == w1){
-
-                       cout << r << endl;
-
-
-                   }
-
-
-
-
-                }
-
-
-            }
-
-            }
-
-        }
-
-
-    }
-
-
-
-
-
-
-
 int findIndexOfAlphabets(char l){
     map<int, char> ALPHABET_map;
     for ( int i = 0; i <26 ; i++){
@@ -142,23 +119,16 @@ int findIndexOfAlphabets(char l){
     }
 }
 
-map<int, string> getDict(){
-    map<int, string> map;
+map<string,int> getDict(){
+    map<string, int> map;
     int i = 1;
     string w;
     ifstream MyReadFile("dictionary.txt");
     while (getline(MyReadFile,w)) {
-     map.insert({i,w});
+     map.insert({w,i});
      i++;
            }
     MyReadFile.close();
-
    // cout << map.equal_range(267751).first->first << ":" << map.equal_range(267751).first->second << endl;
 return map;
-
-
-
-
-
-
 }
