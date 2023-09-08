@@ -3,23 +3,24 @@
 #include <string>
 #include <queue>
 #include <stack>
-#include <map>
+#include <set>
 #include <cmath>
 #include <typeinfo>
 #include <vector>
 #include <algorithm>
+#include <map>
 
 using namespace std;
-
 const string ALPHABET  = "abcdefghijklmnopqrstuvwxyz";
-
-
 bool checkDict(string w);
 void wordChain(const string& wordOne , string wordTwo);
-map< string,int> getDict();
+set< string> getDict();
 int findIndexOfAlphabets(char l);
 
 int main() {
+
+
+
 
     cout << "Welcome to TDDD86 Word Chain." << endl;
     cout << "If you give me two English words, I will transform the" << endl;
@@ -32,6 +33,8 @@ int main() {
     cout << "Please type two words: ";
     cin >> wordOne >> wordTwo ;
 
+    cout <<   *getDict().find(wordOne) << endl;
+
     wordChain( wordOne ,  wordTwo);
     //cout << " Chain from data back to code: " << endl;
 
@@ -39,50 +42,51 @@ int main() {
 }
 
 void wordChain(const string& wordOne , string wordTwo){
-int wSize = wordOne.size();
+    int wSize = wordOne.size();
+    int ALPHABET_size = ALPHABET.size();
     string newWord = wordOne;
     queue<stack<string>> Q;
     stack<string> S;
     stack<string> copyS;
     //map<int,string> map;
 
-
     vector<pair<string, int>> vector;
-    int indexOfWordOne =getDict().find(wordOne)->second;
+    int indexOfWordOne =getDict().find(wordOne)->front();
     S.push(wordOne);
     Q.push(S);
 
     while(!Q.empty()){
-       stack<string> stack = Q.front();
-       Q.pop();
+       //stack<string> stack = Q.front();
+       //Q.pop();
        if(S.top() == wordTwo){
            cout << S.top() << endl;
        }
        else {
            int index;
            for (int i=0;i < wSize;i++){
-               newWord[i]= wordTwo[i];
+               for (int j = 0; j <  ALPHABET_size; j++){
+               newWord[i]= ALPHABET[j];
                if(checkDict(newWord)){
-                   index = getDict().find(newWord)->second;
+                   index = getDict().find(newWord)->front();
                    int difference= abs(index - indexOfWordOne);
                    vector.push_back(make_pair(newWord,difference));
                }
                newWord = wordOne;
-           }
+           }}
            sort(vector.begin(),vector.end());
+           copyS = S;
 
-           copyS =S;
+           S.push(vector.front().first);
 
-           copyS.push(vector.front().first);
-
-            Q.push(copyS);
+           Q.push(S);
            vector.clear();
 
 
 
-           cout <<   Q.front().top()  << endl;
+           cout <<   Q.back().top()  << endl;
+           Q.back().pop();
 
-           checkDict(wordOne);
+
        }
     }
 
@@ -119,16 +123,15 @@ int findIndexOfAlphabets(char l){
     }
 }
 
-map<string,int> getDict(){
-    map<string, int> map;
-    int i = 1;
+set<string> getDict(){
+    set<string> set;
     string w;
     ifstream MyReadFile("dictionary.txt");
     while (getline(MyReadFile,w)) {
-     map.insert({w,i});
-     i++;
+    set.insert(w);
            }
     MyReadFile.close();
    // cout << map.equal_range(267751).first->first << ":" << map.equal_range(267751).first->second << endl;
-return map;
+return set;
 }
+
