@@ -15,18 +15,10 @@
 #include "Point.h"
 #include "Tour.h"
 
-//#include "Node.h"
+
+
 
 int main(int argc, char *argv[]) {
-
-//    Node((2.5, 3.5),nullptr);
-
-
-
-
-
-
-
 
     QApplication a(argc, argv);
 
@@ -48,8 +40,15 @@ int main(int argc, char *argv[]) {
     view->setSceneRect(0, 0, width, height);
     view->show();
 
+
+    Point aa(100.0, 100.0);
+    Point bb(500.0, 100.0);
+    Point cc(500.0, 500.0);
+    Point dd(100.0, 500.0);
+
+
     // run insertion heuristic
-    Tour tour;
+    Tour tour = Tour( aa,  bb, cc ,  dd);
     double x;
     double y;
     while (input >> x >> y) {
@@ -75,15 +74,5 @@ int main(int argc, char *argv[]) {
 }
 
 
-//Node* head = NULL;
-//void display() {
-//   Node* ptr;
-//   ptr = head;
-//   do {
-//      cout<<ptr->point <<" data ";
-//      cout<<ptr->next <<" next ";
-//      ptr = ptr->next;
 
-//   } while(ptr != head);
-//}
 

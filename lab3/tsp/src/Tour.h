@@ -11,6 +11,7 @@
 #include "Point.h"
 
 class Tour {
+
 public:
 
     Tour(Point a, Point b, Point c, Point d);
@@ -23,6 +24,7 @@ public:
     void insertSmallest(Point p);
 
 private:
+    Node* pA  ;
 
 };
 
