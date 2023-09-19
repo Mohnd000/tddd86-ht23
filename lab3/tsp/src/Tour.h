@@ -24,7 +24,8 @@ public:
     void insertSmallest(Point p);
 
 private:
-    Node* pA  ;
+
+    Node* head  ;
 
 };
 
