@@ -15,11 +15,13 @@ using namespace std;
 
 
 
-Tour::Tour(Point a, Point b, Point c, Point d)
+Tour::Tour(Point a, Point b,Point c, Point d,Point e, Point f,Point g, Point h,Point i, Point j)
 {
     // TODO: write this member create an empty tour
 
 
+
+   // cout << this->size() << endl;
 
 //    Node * next = nullptr;
 
@@ -41,19 +43,47 @@ Tour::Tour(Point a, Point b, Point c, Point d)
 //    aPos.next= pB;
 
 
-Node* pD = new Node(d,nullptr);
-Node* pC = new Node(c,pD);
-Node* pB = new Node(b,pC);
-head = new Node(a,pB);
 
-pD->next = head;
+//    if()
 
+
+
+
+////////////////////////////// tur med en punkt//////////////////////////////////
+//head = new Node(a,nullptr);
+//head->next = head;
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+////////////////////////////// tur med två punkt//////////////////////////////////
+
+//Node* pD = new Node(d,nullptr);
+//head = new Node(a,pD);
+//pD->next = head;
+
+
+////////////////////////////////////////////////////////////////////////////////
+
+
+//Node* pJ = new Node(j,nullptr);
+//Node* pI = new Node(i,pJ);
+//Node* pH = new Node(h,pI);
+//Node* pG = new Node(g,pH);
+//Node* pF = new Node(f,pG);
+//Node* pE = new Node(e,pF);
+
+//Node* pD = new Node(d,pE);
+//Node* pC = new Node(c,pD);
+//Node* pB = new Node(b,pC);
+//head = new Node(a,pB);
+
+//pJ->next = head;
 
 //    cout << pA << " A"<< endl;
 //     cout << pB << " B"<< endl;
 //      cout << pC << " C"<< endl;
 //       cout << pD << " D"<< endl;
-
 
 
 
@@ -66,6 +96,7 @@ Tour::~Tour()
 
 
         Node* currentNode = head;
+        if(currentNode != nullptr){
         currentNode = currentNode->next;
         delete currentNode;
 
@@ -75,7 +106,7 @@ Tour::~Tour()
                 delete currentNode;
             }
         cout << "deleted bby" << endl;
-
+        }
 }
 
 void Tour::show()
@@ -83,14 +114,19 @@ void Tour::show()
     // TODO: write this member print the tour to standard output
 
    Node* currentNode = head;
+
+
+   if (currentNode != nullptr){
    cout << currentNode->point << " " << endl;
 
-   currentNode = currentNode->next;
 
+   currentNode = currentNode->next;
+}
 
    while (currentNode != head )
        {
            cout << currentNode->point << " " << endl;
+
 
            currentNode = currentNode->next;
 
@@ -105,10 +141,12 @@ void Tour::draw(QGraphicsScene *scene)
 
     Node* currentNode = head;
 
-    int x1 = currentNode->point.x;
-    int y1 = currentNode->point.y;
-
-    currentNode = currentNode->next;
+    int x1;
+    int y1;
+    if (currentNode != nullptr){
+        x1 = currentNode->point.x;
+        y1 = currentNode->point.y;
+        currentNode = currentNode->next;
 
     while (currentNode != head )
         {
@@ -118,7 +156,7 @@ void Tour::draw(QGraphicsScene *scene)
         currentNode = currentNode->next;
         }
     scene->addLine(x1, y1, head->point.x, head->point.y);
-
+}
 //QPen pen(Qt::red);
 //pen.setWidth(100);
 
@@ -133,7 +171,11 @@ int Tour::size()
     int tourSize = 0;
     Node* currentNode = head;
 
+
+
     if(currentNode==nullptr){
+
+
         return tourSize;
     }
 
@@ -154,6 +196,9 @@ double Tour::distance()
     double result = 0;
 
     Node* currentNode = head;
+
+
+    if (head != nullptr){
     double x1 = currentNode->point.x;
     double y1 = currentNode->point.y;
 
@@ -168,7 +213,7 @@ double Tour::distance()
         x1 = currentNode->point.x;
         y1 = currentNode->point.y;
         currentNode = currentNode->next;
-        }
+    }}
     return result;
 }
 
@@ -176,41 +221,61 @@ void Tour::insertNearest(Point p)
 {
     // TODO: write this member insert p using nearest neighbor heuristic
 
-
     Node* nearestNode;
-
-double nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
-
     Node* currentNode = head;
 
-    double x1 = currentNode->point.x;
-    double y1 = currentNode->point.y;
+
+    double nearestDistance ;
+    double x1;
+    double y1;
 
 
-    currentNode = currentNode->next;
-cout << nearestDistance <<" nearestDistance 1 " <<endl;
+    // Testar om head(toppen av linkäde listan ) är null
+    // Om det är ej null, då  tar vi det närmaste avståndet mellan head och den inmata punkten (p)
+
+    if (head != nullptr){
+
+        nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
+
+        nearestNode = currentNode;
+        currentNode = currentNode->next;
+        x1 = currentNode->point.x;
+        y1 = currentNode->point.y;
+    }
+
+
+
+    //Börjar med att ta avståndet mellan den inmata punkten och alla punkter som finns på turren
 
     while (currentNode != head )
         {
 
-
        double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
 
-       x1 = currentNode->point.x;
-       y1 = currentNode->point.y;
-       cout << distance <<" distance " <<endl;
+       // Uppdatera den närmaste avsånd och den närmast nod
         if( distance < nearestDistance){
         nearestDistance = distance;
         nearestNode = currentNode;
         }
 
+        //Ta en ny nod
             currentNode = currentNode->next;
-
+            x1 = currentNode->point.x;
+            y1 = currentNode->point.y;
         }
 
-    cout << nearestDistance <<" nearestDistance 2 " <<endl;
-cout << nearestNode->point << " air"<< endl;
+    // Om head är töm, skapa en head från den inmata punkten och låt den peka på sig själv
+    //ANNARS skapa en helt ny nod av de inmatta punkten och lägg den efter den närmaste noden
+    if(head == nullptr){
+        head = new Node(p,nullptr);
+        head->next = head;
+    }
 
+else{
+
+    Node* pN = new Node(p,nearestNode->next);
+    nearestNode->next = pN;
+    }
 
 
 }
@@ -218,4 +283,12 @@ cout << nearestNode->point << " air"<< endl;
 void Tour::insertSmallest(Point p)
 {
     // TODO: write this member insert p using smallest increase heuristic
+
+    /*
+     * Like Nearest Insertion,
+     * Cheapest Insertion also begins with two cities.
+     * It then finds the city not already in the tour that when placed between two connected cities
+     * in the subtour will result in the shortest possible tour.
+     * It inserts the city between the two connected cities,
+     * and repeats until there are no more insertions left.*/
 }

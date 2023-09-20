@@ -14,7 +14,7 @@ class Tour {
 
 public:
 
-    Tour(Point a, Point b, Point c, Point d);
+    Tour(Point a, Point b,Point c, Point d,Point e, Point f,Point g, Point h,Point i, Point j);
     ~Tour();
     void show();
     void draw(QGraphicsScene* scene);
@@ -25,7 +25,7 @@ public:
 
 private:
 
-    Node* head  ;
+    Node* head = nullptr;
 
 };
 
