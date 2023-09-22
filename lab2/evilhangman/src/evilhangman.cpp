@@ -1,21 +1,39 @@
+/* This code implements the "Evil Hangman" game,
+ * where the player tries to guess a word of a given length.
+ * Throughout the game, the word is dynamically changed in an "evil" strategy
+ * to make it more challenging for the player to guess correctly.
+ *
+ * /albal207
+ * /mohal172
+*/
+
 #include <iostream>
 #include <string>
 #include <unordered_set>
 #include <fstream>
 #include <unordered_map>
 #include <vector>
-
-
-
 using namespace std;
-const string ALPHABET  = "abcdefghijklmnopqrstuvwxyz";
-void evilHangman(int length,string answer,int guesses,unordered_map<string,vector<string>> familyWords,string family);
 
+
+
+const string ALPHABET  = "abcdefghijklmnopqrstuvwxyz";
+
+
+void evilHangman(int length,string answer,int guesses,unordered_map<string,vector<string>> wordFamilies,string family);
+void lastOption();
+
+/*
+ * The main function for running the "Evil Hangman" game.
+ *
+ * This function initializes the game, including asking for the word length,
+ * loading words from a dictionary file, and starting the game loop.
+ */
 int main() {
     cout << "Welcome to Hangman." << endl;
 
-    int length;
-    int guesses;
+    int wordLength;
+    int allowedGuesses;
     bool askForLength = true;
 
     unordered_map<string,vector<string>> familyWords;
@@ -24,36 +42,40 @@ int main() {
     while (askForLength){
 
         cout << "Choose the length of the word! " << endl;
-        cin >> length;
+        cin >> wordLength;
 
-        for (int i = 0; i < length ; i++){
+        for (int i = 0; i < wordLength ; i++){
             family += '-';
         }
-        string w;
-        ifstream MyReadFile("dictionary.txt");
-        while (getline(MyReadFile,w)) {
-            int wordSize = w.size();
-            if(wordSize == length ){
-                familyWords[family].push_back(w);
+
+        string word;
+        ifstream dictionaryFile("dictionary.txt");
+
+        while (getline(dictionaryFile,word)) {
+            int wordSize = word.size();
+            if(wordSize == wordLength ){
+                familyWords[family].push_back(word);
                 askForLength=false;
                }
         }
-        MyReadFile.close();
+
+        dictionaryFile.close();
     }
 
     cout << "How many guesses would you like? " << endl;
-    cin >> guesses;
+    cin >> allowedGuesses;
 
     string answer;
 
     cout << "Would you like to know how many guesses you have left? (Answer with yes or no )" << endl;
     cin >> answer;
 
-    evilHangman(length, answer, guesses, familyWords,family);
+    evilHangman(wordLength, answer, allowedGuesses, familyWords,family);
 
     return 0;
 }
 
+// Function to handle the last option, i.e., whether to play again
 void lastOption(){
 
     cout << "Play again? (Answer with yes or no ) " << endl;
@@ -67,94 +89,75 @@ void lastOption(){
 
 }
 
-void evilHangman(int length,string answer,int guesses,unordered_map<string,vector<string>> familyWords,string family){
-    int indexOf_ = family.find('-');
+// The core function that implements the "Evil Hangman" game logic.
+void evilHangman(int length,string answer,int allowedGuesses,unordered_map<string,vector<string>> wordFamilies,string currentWordFamily){
+    int indexOf_ = currentWordFamily.find('-');
 
     if(indexOf_ == -1){
+        cout << currentWordFamily << endl;
         cout << "YOU WIN! " << endl;
         return lastOption();
-    }
-
-
-    else if(guesses == 0){
+    }else if(allowedGuesses == 0){
         cout << "YOU LOSE! " << endl;
-        cout << "The word was " << familyWords[family].front()<< endl;
+        cout << "The word was " << wordFamilies[currentWordFamily].front()<< endl;
        return lastOption();
     }
 
-    cout << family << endl;
+    cout << currentWordFamily << endl;
 
-    if(answer == "yes"){
-        cout << "Guesses left : "  << guesses << endl;
+    if (answer == "yes"){
+        cout << "Guesses left : "  << allowedGuesses << endl;
     }
 
-    char l ;
+    char guessedLetter;
     cout << "Make a new guess!  " << endl;
-    cin >> l;
+    cin >> guessedLetter;
 
-
-    while(ALPHABET.find(l) > ALPHABET.size()){
-
-// cout << ALPHABET.find(l) << endl;
-
+    while(ALPHABET.find(guessedLetter) > ALPHABET.size()){
         cout << "Wrong guess, make another guess! " << endl;
-        cin >> l;
+        cin >> guessedLetter;
     }
 
 
-    vector<string> newV =familyWords[family];
-    vector<string>::iterator it = newV.begin();
-    familyWords.clear();
+    vector<string> newWordVector = wordFamilies[currentWordFamily];
+    vector<string>::iterator it = newWordVector.begin();
+    wordFamilies.clear();
 
-    while (it != newV.end())
-    {
-
-// cout << (*it) << " index ";
-// cout << (*it).find(l) << endl;
-// int key =(*it).find(l);
-
-
-
-
-
+    while (it != newWordVector.end()){
         string wordForm;
 
-
-        // this fol-loop sorts every word with it's family as a key
-        for(int r = 0; r < length; r++ ){
-            if ((*it)[r] == l){
-                wordForm += l;
+        //// This inner loop generates word families based on the guessed letter
+        for(int i = 0; i < length; i++ ){
+            if ((*it)[i] == guessedLetter){
+                wordForm += guessedLetter;
             }else{
-                wordForm += family[r];
+                wordForm += currentWordFamily[i];
             }
         }
 
-        familyWords[wordForm].push_back((*it));
+        wordFamilies[wordForm].push_back((*it));
             it++;
         }
 
-//cout << familyWords[family].size() << endl;
 
-
-
-
-    // this fol-loop adds the biggest family to the pair
-    pair<int,string> pair = {0,""};
-    for (unordered_map<string, vector<string>>::iterator iterator = familyWords.begin();
-           iterator != familyWords.end();
+    //// This loop selects the largest word family
+    pair<int,string> largestFamily = {0,""};
+    for (unordered_map<string, vector<string>>::iterator iterator = wordFamilies.begin();
+           iterator != wordFamilies.end();
            iterator++){
         int familySize = (*iterator).second.size();
-        if(pair.first < familySize){
-            pair.first = familySize;
-            pair.second =  (*iterator).first;
-
+        if(largestFamily.first < familySize){
+            largestFamily.first = familySize;
+            largestFamily.second =  (*iterator).first;
         }
-//   cout  << (*iterator).second.size() <<  endl;
     }
-// cout  << pair.first << "  " << pair.second << endl;
 
-    int leftGuesses = guesses;
-    if(pair.second ==family ){ leftGuesses--;}
-    evilHangman(length, answer, leftGuesses,familyWords,pair.second);
 
+    int leftGuesses = allowedGuesses;
+
+    if(largestFamily.second ==currentWordFamily ){
+        leftGuesses--;
+    }
+
+    evilHangman(length, answer, leftGuesses,wordFamilies,largestFamily.second);
 }
