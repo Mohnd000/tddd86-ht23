@@ -1,3 +1,12 @@
+/*This code implements a word chain generator,
+ * allowing users to find a sequence of words transforming one English word
+ * into another by changing one letter at a time
+ *
+ * /albal207
+ * /mohal172
+*/
+
+
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -12,8 +21,17 @@
 #include <unordered_set>
 
 using namespace std;
-const string ALPHABET  = "abcdefghijklmnopqrstuvwxyz";
-void wordChain(const string& wordOne , string wordTwo);
+
+const string ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+
+// Function to find a word chain between two words
+void findWordChain(const string& startWord, const string& endWord, unordered_set<string>& wordSet);
+
+// Function to check if a word is in the visited set
+bool isWordVisited(const unordered_set<string>& visitedWords, const string& word);
+
+// Function to generate new words by changing one letter
+vector<string> generateNextWords(const string& word, const unordered_set<string>& wordSet);
 
 int main() {
     cout << "Welcome to TDDD86 Word Chain." << endl;
@@ -21,83 +39,91 @@ int main() {
     cout << "first into the second by changing one letter at a time." << endl;
     cout << endl;
 
-    string wordOne;
-    string wordTwo;
-
+    string startWord;
+    string endWord;
 
     cout << "Please type two words: ";
-    cin >> wordOne >> wordTwo ;
-    cout << "Chain from data back to code: " << endl;
-    wordChain( wordOne ,  wordTwo);
+    cin >> startWord >> endWord;
+
+    unordered_set<string> wordSet;
+    string dictionaryWord;
+    ifstream dictionaryFile("dictionary.txt");
+
+    // Load words from the dictionary file into the unordered set
+    while (getline(dictionaryFile, dictionaryWord)) {
+        wordSet.insert(dictionaryWord);
+    }
+    dictionaryFile.close();
+
+    cout << "Chain from " << startWord << " back to " << endWord << ": " << endl;
+
+    // Find and display the word chain
+    findWordChain(startWord, endWord, wordSet);
+
     cout << endl;
 
     return 0;
 }
 
-void wordChain(const string& wordOne , string wordTwo){
 
-    unordered_set<string> dictionary;
-    string w;
-    ifstream MyReadFile("dictionary.txt");
-    while (getline(MyReadFile,w)) {
-    dictionary.insert(w);
-           }
-    MyReadFile.close();
 
-    int wSize = wordOne.size();
+// Finds a word chain between two words using a breadth-first search algorithm
+void findWordChain(const string& startWord, const string& endWord, unordered_set<string>& wordSet) {
+    queue<stack<string>> wordStackQueue;
+    stack<string> currentWordStack;
+    currentWordStack.push(startWord);
+    wordStackQueue.push(currentWordStack);
 
-    queue<stack<string>> Q;
-    stack<string> S;
-    S.push(wordOne);
-    Q.push(S);
+    unordered_set<string> visitedWords;
+    visitedWords.insert(startWord);
 
-    unordered_set<string> visitedW;
-    visitedW.insert(wordOne);
+    while (!wordStackQueue.empty()) {
+        stack<string> currentChainStack = wordStackQueue.front();
+        wordStackQueue.pop();
 
-    while(!Q.empty()){
-
-       stack<string> currentChainStack = Q.front();
-       Q.pop();
-
-       if(currentChainStack.top() == wordTwo){
-           while(!currentChainStack.empty()){
-           cout << currentChainStack.top() << " ";
-           currentChainStack.pop();
+        if (currentChainStack.top() == endWord) {
+            while (!currentChainStack.empty()) {
+                cout << currentChainStack.top() << " ";
+                currentChainStack.pop();
             }
-           queue<stack<string>> Qempty;
-           Q = Qempty;
-
-       }else{
-           for (int i=0;i < wSize;i++){
-               for (char letter : ALPHABET){
-                   string newWord = currentChainStack.top();
-
-                   newWord[i]= letter;
-
-                   unordered_set<string>::const_iterator w = dictionary.find (newWord);
-                   unordered_set<string>::const_iterator v = visitedW.find (newWord);
-
-                   if(!(w == dictionary.end()) && (v == visitedW.end()) ){
-                           stack<string> copyStack = currentChainStack;
-                           copyStack.push(newWord);
-                           Q.push(copyStack);
-                           visitedW.insert(newWord);
-                             }
-                    }
+            queue<stack<string>> emptyQueue;
+            wordStackQueue = emptyQueue;
+        } else {
+            vector<string> nextWords = generateNextWords(currentChainStack.top(), wordSet);
+            for (const string& newWord : nextWords) {
+                if (!isWordVisited(visitedWords, newWord)) {
+                    stack<string> copyStack = currentChainStack;
+                    copyStack.push(newWord);
+                    wordStackQueue.push(copyStack);
+                    visitedWords.insert(newWord);
                 }
-         }
+            }
+        }
     }
 }
 
-//bool chickVisitedList(unordered_set<string> visitedW,string word){
 
-//    auto it = visitedW.find(word);
-//    if (it != visitedW.end()){
-//        return true;
-//    }else{
-//        return false;
-//    }
-//        }
+// Checks if a word is in the visited set
+bool isWordVisited(const unordered_set<string>& visitedWords, const string& word) {
+    return visitedWords.find(word) != visitedWords.end();
+}
 
 
+// Generates new words by changing one letter at a time and checks their validity.
+vector<string> generateNextWords(const string& word, const unordered_set<string>& wordSet) {
+    int wordSize = word.size();
+    vector<string> nextWords;
 
+    for (int i = 0; i < wordSize; i++) {
+        for (char letter : ALPHABET) {
+            string newWord = word;
+            newWord[i] = letter;
+
+            if (wordSet.find(newWord) != wordSet.end()) {
+                nextWords.push_back(newWord);
+            }
+        }
+    }
+
+    return nextWords;
+}
