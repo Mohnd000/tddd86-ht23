@@ -19,7 +19,7 @@ Tour::Tour(Point a, Point b,Point c, Point d,Point e, Point f,Point g, Point h,P
 {
     // TODO: write this member create an empty tour
 
-
+//ttttttttttttttttttttt
 
    // cout << this->size() << endl;
 
