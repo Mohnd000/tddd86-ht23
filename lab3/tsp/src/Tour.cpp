@@ -205,7 +205,10 @@ double Tour::distance()
     currentNode = currentNode->next;
 
     for(int i =0; i < this->size();i++){
-        result += pow(pow((currentNode->point.x - x1 ),2) + pow(currentNode->point.y - y1 , 2 ) ,0.5) ;
+
+        result += currentNode->point.distanceTo(currentNode->next->point);
+
+      //  result += pow(pow((currentNode->point.x - x1 ),2) + pow(currentNode->point.y - y1 , 2 ) ,0.5) ;
 
 
 
@@ -224,7 +227,6 @@ void Tour::insertNearest(Point p)
     Node* nearestNode;
     Node* currentNode = head;
 
-
     double nearestDistance ;
     double x1;
     double y1;
@@ -235,29 +237,24 @@ void Tour::insertNearest(Point p)
 
     if (head != nullptr){
 
-        nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
+        nearestDistance = p.distanceTo(head->point);
 
+      //  nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
         nearestNode = currentNode;
         currentNode = currentNode->next;
         x1 = currentNode->point.x;
         y1 = currentNode->point.y;
     }
-
-
-
     //Börjar med att ta avståndet mellan den inmata punkten och alla punkter som finns på turren
-
     while (currentNode != head )
         {
-
-       double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
-
-       // Uppdatera den närmaste avsånd och den närmast nod
+        double distance = p.distanceTo(currentNode->point);
+     //  double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
+     // Uppdatera den närmaste avsånd och den närmast nod
         if( distance < nearestDistance){
         nearestDistance = distance;
         nearestNode = currentNode;
         }
-
         //Ta en ny nod
             currentNode = currentNode->next;
             x1 = currentNode->point.x;
@@ -270,125 +267,100 @@ void Tour::insertNearest(Point p)
         head = new Node(p,nullptr);
         head->next = head;
     }
-
 else{
-
     Node* pN = new Node(p,nearestNode->next);
     nearestNode->next = pN;
     }
-
-
 }
 
 void Tour::insertSmallest(Point p)
 {
     // TODO: write this member insert p using smallest increase heuristic
-
-
         /*
-
          * Like Nearest Insertion,
-
          * Cheapest Insertion also begins with two cities.
-
          * It then finds the city not already in the tour that when placed between two connected cities
-
          * in the subtour will result in the shortest possible tour.
-
          * It inserts the city between the two connected cities,
-
          * and repeats until there are no more insertions left.*/
 
-
         Node* nearestNode;
-
         Node* currentNode = head;
 
-
+        double tourlangdtotal = this->distance();
         double tourLangd0 =  this->distance();
-
         double nearestDistance ;
-
         double x1;
-
         double y1;
 
+        double distance;
+        double distance2;
+        double distance3;
+        double tourLangd;
 
         // Testar om head(toppen av linkäde listan ) är null
-
         // Om det är ej null, då  tar vi det närmaste avståndet mellan head och den inmata punkten (p)
-
 
         if (head != nullptr){
 
-            nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
-
+            nearestDistance =  p.distanceTo(head->point);
+            // nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
             nearestNode = currentNode;
-
             currentNode = currentNode->next;
-
             x1 = currentNode->point.x;
-
             y1 = currentNode->point.y;
 
         }
 
-
         //Börjar med att ta avståndet mellan den inmata punkten och alla punkter som finns på turren
+
 
         while (currentNode != head )
 
             {
 
 
-           double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
+            distance = p.distanceTo(currentNode->point);
 
-           double distance2 = pow(pow((p.x - currentNode->next->point.x ),2) + pow(p.y - currentNode->next->point.y , 2 ) ,0.5) ;
+            distance2 = p.distanceTo(currentNode->next->point);
+            distance3 = currentNode->point.distanceTo(currentNode->next->point);
 
-           double distance3 = pow(pow((currentNode->point.x - currentNode->next->point.x ),2) + pow(currentNode->point.y - currentNode->next->point.y , 2 ) ,0.5) ;
+        // double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
+        // double distance2 = pow(pow((p.x - currentNode->next->point.x ),2) + pow(p.y - currentNode->next->point.y , 2 ) ,0.5) ;
+        // double distance3 = pow(pow((currentNode->point.x - currentNode->next->point.x ),2) + pow(currentNode->point.y - currentNode->next->point.y , 2 ) ,0.5) ;
 
-           double tourLangd = this->distance() - distance3 +distance2 + distance;
+            tourLangd = tourlangdtotal - distance3 +distance2 + distance;
 
+        // Uppdatera den närmaste avsånd och den närmast nod
 
-           // Uppdatera den närmaste avsånd och den närmast nod
-
-            if( (tourLangd0 == this->distance() ) || (tourLangd < tourLangd0)){
-
+            if( (tourLangd0 == tourlangdtotal ) || (tourLangd < tourLangd0)){
             tourLangd0 = tourLangd;
-
             nearestNode = currentNode;
 
             }
 
 
             //Ta en ny nod
-
-                currentNode = currentNode->next;
+                Node*  currentNode1 = currentNode->next;
+                Node*  currentNode2 = currentNode1->next;
+                currentNode = currentNode2->next;
 
                 x1 = currentNode->point.x;
-
                 y1 = currentNode->point.y;
 
             }
 
-
         // Om head är töm, skapa en head från den inmata punkten och låt den peka på sig själv
-
         //ANNARS skapa en helt ny nod av de inmatta punkten och lägg den efter den närmaste noden
 
         if(head == nullptr){
-
             head = new Node(p,nullptr);
-
             head->next = head;
-
         }
-
 
     else{
 
         Node* pN = new Node(p,nearestNode->next);
-
         nearestNode->next = pN;
 
         }
