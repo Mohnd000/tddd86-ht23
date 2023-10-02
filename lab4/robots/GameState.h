@@ -24,8 +24,9 @@ public:
      * overlapping hero and numberOfRobots robots
      */
     GameState(int numberOfRobots);
+    GameState(const GameState &gameState );
 
-    ~GameState() = default;
+    virtual ~GameState();
 
 
     /*
@@ -94,7 +95,7 @@ private:
   //  std::vector<Junk> junks;    // robots that have turned to junk
     ///////// detta la vi till
     std::vector<Unit*> units;
-    std::vector<Unit*> copyUnitss;
+   // std::vector<Unit*> copyUnitss;
 
 
 

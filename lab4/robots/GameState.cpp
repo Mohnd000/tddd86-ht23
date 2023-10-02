@@ -13,10 +13,6 @@ using namespace std;
 GameState::GameState(int numberOfRobots) {
 
 
-
-cout << copyUnits().size() << endl;
-cout << units.size() << " units"<< endl;
-
    // if(copyUnits().size()>0)
 
    for (int i = 0; i < numberOfRobots; i++) {
@@ -43,32 +39,34 @@ cout << units.size() << " units"<< endl;
 
     }
     cout << endl;
-    copyUnits();
     teleportHero();
 }
 
 
-
-vector<Unit*> GameState::copyUnits(){
-
-
-     for(const Unit* unit: units){
+GameState::GameState(const GameState &gameState) {
 
 
-         Unit* copyUnit = unit->clone();
-         copyUnitss.push_back(copyUnit);
+    vector<Unit*> copyUnits;
 
-     }
 
-cout << copyUnitss.size()<< endl;
-    return copyUnitss;
+
+    for(Unit* unit: units){
+        cout << " ffffffffffffffffffffffffffffffff" << endl;
+        Unit* copyUnit = unit->clone();
+        copyUnits.push_back(copyUnit);
+
+    }
+
+
 }
 
-
+GameState::~GameState(){
+      cout << " ddddddddddddddddddddddddddd" << endl;
+    for(Unit* unit: units){
+        delete unit;
+    }
+}
 //vector<Unit*> GameState::copyUnits(){
-
-
-
 
 //     for(const Unit* unit: units){
 
@@ -96,7 +94,6 @@ void GameState::draw(QGraphicsScene *scene) const {
 //        junk.draw(scene);
 
     ////////// detta la vi till
-
     for (const Unit* unit: units){
              unit->draw(scene);
          }
