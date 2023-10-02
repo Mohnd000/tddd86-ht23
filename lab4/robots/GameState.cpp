@@ -12,21 +12,80 @@ using namespace std;
 
 GameState::GameState(int numberOfRobots) {
 
-   for (int i = 0; i < numberOfRobots; i++) {
-        Unit* unit = new Robot() ;
-        cout << unit << endl;
-        while(!isEmpty(*unit)){
-            cout << "  here " << endl;
-            delete unit;
-        }
 
+
+cout << copyUnits().size() << endl;
+cout << units.size() << " units"<< endl;
+
+   // if(copyUnits().size()>0)
+
+   for (int i = 0; i < numberOfRobots; i++) {
+       Unit* unit = new Robot() ;
+//        Unit* copyUnit = unit->clone();
+        cout << unit << " game first" << endl;
+        while(!isEmpty(*unit)){
+            cout << unit << " Game "<< endl;
+
+            cout <<unit << "  deleted " << endl;
+            delete unit;
+            unit = new Robot();
+
+        }
+//        else{
+
+//            unit = new Robot();
+
+//        }
         //robots.push_back(robot);
+
+
         units.push_back(unit);
 
     }
-   cout << endl;
+    cout << endl;
+    copyUnits();
     teleportHero();
 }
+
+
+
+vector<Unit*> GameState::copyUnits(){
+
+
+     for(const Unit* unit: units){
+
+
+         Unit* copyUnit = unit->clone();
+         copyUnitss.push_back(copyUnit);
+
+     }
+
+cout << copyUnitss.size()<< endl;
+    return copyUnitss;
+}
+
+
+//vector<Unit*> GameState::copyUnits(){
+
+
+
+
+//     for(const Unit* unit: units){
+
+//         Unit* copyUnit = unit->clone();
+//         copyUnitss.push_back(copyUnit);
+
+//     }
+
+//cout << copyUnitss.size()<< endl;
+//    return copyUnitss;
+//}
+
+
+
+
+
+
 
 void GameState::draw(QGraphicsScene *scene) const {
     scene->clear();
@@ -193,11 +252,12 @@ void GameState::draw(QGraphicsScene *scene) const {
      //        if(junk.at(unit))
      //            return false;
      //    return true;
- cout << " isEmpty "<< endl;
-             for(const Unit* u: units)
+
+             for(const Unit* u: units){
+
                  if(u->at(unit)){
-                     cout << " isEmpty two "<< endl;
-                     return false;}
+
+                     return false;}}
 
              return true;
 

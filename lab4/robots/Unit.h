@@ -9,6 +9,7 @@
 
 #include "utilities.h"
 #include <QGraphicsScene>
+#include <vector>
 
 /* Root class for all pieces on the board.
  * Subclasses are Robot, Hero and Junk.
@@ -21,14 +22,14 @@ public:
     /*
      * Create a unit at a random position
      */
-    Unit();
+     Unit() ;
 
     /*
     * Create unit at given point
     */
     Unit(const Point& p);
 
-    virtual ~Unit(){}
+    virtual ~Unit() {};
 
     /*
     * Return Point representation of Unit
@@ -61,7 +62,7 @@ public:
 
    virtual void draw(QGraphicsScene* scene) const;
 
-
+   virtual Unit* clone() const =0;
 
 
     /////////////////////////////

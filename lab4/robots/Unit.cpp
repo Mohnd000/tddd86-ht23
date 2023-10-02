@@ -75,6 +75,10 @@ void Unit::draw(QGraphicsScene *scene) const {
 
 }
 
+//virtual std::vector<Unit> clone() const override
+//{
+//    return std::vector<Unit>(*this);
+//}
 
 
 

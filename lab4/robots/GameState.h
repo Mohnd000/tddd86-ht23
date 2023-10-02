@@ -16,7 +16,7 @@
 #include "Junk.h"
 #include "Hero.h"
 
-class GameState {
+class GameState  {
 public:
 
     /*
@@ -31,7 +31,7 @@ public:
     /*
      * Clear and redraw entire playing field
      */
-    void draw(QGraphicsScene* scene) const;	// Clear and redraw entire playing field
+      void draw(QGraphicsScene* scene) const ;	// Clear and redraw entire playing field
 
     /*
      * Teleport hero to random location
@@ -78,12 +78,23 @@ public:
      */
     Point getHeroAsPoint () const;
 
+
+  std::vector<Unit*> copyUnits();
+
+
+//    virtual GameState* clone() const override
+//        {
+//            return new GameState(*this);
+//        }
+
+
+
 private:
   //  std::vector<Robot> robots;  // the robots
   //  std::vector<Junk> junks;    // robots that have turned to junk
     ///////// detta la vi till
     std::vector<Unit*> units;
-
+    std::vector<Unit*> copyUnitss;
 
 
 

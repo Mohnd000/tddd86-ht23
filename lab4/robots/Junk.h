@@ -16,19 +16,23 @@ public:
     /*
     * Draws this junk onto the given QGraphicsScene.
     */
-    void draw(QGraphicsScene* scene) const;
+    void draw(QGraphicsScene* scene) const override;
 
 
     ///////////////////////////// detta har vi lagt till
 
-    void moveTowards(const Point&);
+    void moveTowards(const Point&) override;
 
-    bool isAlive() const;
+    bool isAlive() const override;
 
-    void doCrash();
+    void doCrash() override;
 
-    bool isToBeJunked() const;
+    bool isToBeJunked() const override;
 
+    virtual Junk* clone() const
+        {
+            return new Junk(*this);
+        }
     /////////////////////////////
 
 

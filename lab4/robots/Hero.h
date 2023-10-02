@@ -16,7 +16,11 @@ public:
     /*
     * Draws this hero onto the given QGraphicsScene.
     */
-    void draw(QGraphicsScene *scene) const;
+    void draw(QGraphicsScene *scene) const override;
+    virtual Hero* clone() const override
+        {
+            return new Hero(*this);
+        }
 
 };
 
