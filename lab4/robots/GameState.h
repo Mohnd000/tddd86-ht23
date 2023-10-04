@@ -24,10 +24,10 @@ public:
      * overlapping hero and numberOfRobots robots
      */
     GameState(int numberOfRobots);
-    GameState(const GameState &gameState );
+    GameState(const GameState& gameState );
+    GameState& operator=(const GameState& gameState);
 
-    virtual ~GameState();
-
+    ~GameState();
 
     /*
      * Clear and redraw entire playing field
@@ -54,7 +54,7 @@ public:
      */
     int countToBeJunked()const;
 
-    /*
+    /*virtual
      * Replace each identified crashed robot with a junk
      */
     void junkTheCrashed();

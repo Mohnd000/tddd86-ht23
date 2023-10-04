@@ -35,10 +35,7 @@ public:
     */
     void draw(QGraphicsScene* scene) const override;
 
-    virtual Robot* clone() const override
-        {
-            return new Robot(*this);
-        }
+    virtual Robot* clone() const override;
 
 
 

@@ -62,7 +62,7 @@ public:
 
    virtual void draw(QGraphicsScene* scene) const;
 
-   virtual Unit* clone() const;
+   virtual Unit* clone() const = 0;
 
 
     /////////////////////////////

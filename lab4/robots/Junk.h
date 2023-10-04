@@ -29,10 +29,8 @@ public:
 
     bool isToBeJunked() const override;
 
-    virtual Junk* clone() const
-        {
-            return new Junk(*this);
-        }
+    virtual Junk* clone() const override;
+
     /////////////////////////////
 
 

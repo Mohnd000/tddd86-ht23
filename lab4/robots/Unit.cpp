@@ -76,10 +76,5 @@ void Unit::draw(QGraphicsScene *scene) const {
 }
 
 
- Unit* Unit::clone() const
-{
-    return new Unit(*this);
-}
-
 
 

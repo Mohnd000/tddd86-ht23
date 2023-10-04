@@ -12,78 +12,71 @@ using namespace std;
 
 GameState::GameState(int numberOfRobots) {
 
+    cout << " GameState" << endl;
 
-   // if(copyUnits().size()>0)
-
-   for (int i = 0; i < numberOfRobots; i++) {
-       Unit* unit = new Robot() ;
-//        Unit* copyUnit = unit->clone();
+   for(int i = 0; i < numberOfRobots; i++)
+   {
+        Unit* unit = new Robot();
         cout << unit << " game first" << endl;
-        while(!isEmpty(*unit)){
+        while(!isEmpty(*unit))
+        {
             cout << unit << " Game "<< endl;
-
             cout <<unit << "  deleted " << endl;
             delete unit;
             unit = new Robot();
-
         }
-//        else{
-
-//            unit = new Robot();
-
-//        }
-        //robots.push_back(robot);
-
-
         units.push_back(unit);
-
     }
     cout << endl;
     teleportHero();
 }
 
 
-GameState::GameState(const GameState &gameState) {
-
-
-    vector<Unit*> copyUnits;
-
-
-
-    for(Unit* unit: units){
-        cout << " ffffffffffffffffffffffffffffffff" << endl;
+GameState::GameState(const GameState &gameState)
+{
+    cout << " Copy constructor " << endl;
+    for(Unit* unit: gameState.units)
+    {
         Unit* copyUnit = unit->clone();
-        copyUnits.push_back(copyUnit);
-
+        units.push_back(copyUnit);
     }
-
-
 }
 
-GameState::~GameState(){
-      cout << " ddddddddddddddddddddddddddd" << endl;
-    for(Unit* unit: units){
+GameState::~GameState()
+{
+    cout << " destructor " << endl;
+    for(Unit* unit: units)
+    {
         delete unit;
     }
 }
+
+GameState& GameState::operator=(const GameState &gameState)
+{
+    cout << " operator " << endl;
+    for(Unit* unit: units)
+    {
+        delete unit;
+    }
+
+    units.clear();
+
+    for(Unit* unit: gameState.units)
+    {
+        Unit* copyUnit = unit->clone();
+        units.push_back(copyUnit);
+    }
+return *this;
+}
+
 //vector<Unit*> GameState::copyUnits(){
-
 //     for(const Unit* unit: units){
-
 //         Unit* copyUnit = unit->clone();
 //         copyUnitss.push_back(copyUnit);
-
 //     }
-
 //cout << copyUnitss.size()<< endl;
 //    return copyUnitss;
 //}
-
-
-
-
-
-
 
 void GameState::draw(QGraphicsScene *scene) const {
     scene->clear();
@@ -97,7 +90,6 @@ void GameState::draw(QGraphicsScene *scene) const {
     for (const Unit* unit: units){
              unit->draw(scene);
          }
-
      }
 
      void GameState::teleportHero() {
@@ -131,15 +123,14 @@ void GameState::draw(QGraphicsScene *scene) const {
      //            }
      //        }
      //    }
+         //GameState& operator=(const GameState& gameState);
 
          for(unsigned i=0; i < units.size(); ++i){
       for(unsigned j=0; j < units.size(); ++j){
 
              if(units[i]->at(*units[j]) & units[j]->isToBeJunked()){
-
                       units[i]->doCrash();
                    }}
-
 
              for(unsigned o=i+1; o < units.size(); ++o){
                  if(units[i]->at(*units[o])){
@@ -241,7 +232,8 @@ void GameState::draw(QGraphicsScene *scene) const {
      /*
       * Free of robots and junk
       */
-     bool GameState::isEmpty(const Unit& unit) const {
+     bool GameState::isEmpty(const Unit& unit) const
+     {
      //    for(const Robot& robot: robots)
      //        if(robot.at(unit))
      //            return false;
@@ -250,14 +242,15 @@ void GameState::draw(QGraphicsScene *scene) const {
      //            return false;
      //    return true;
 
-             for(const Unit* u: units){
-
-                 if(u->at(unit)){
-
-                     return false;}}
-
+             for(const Unit* u: units)
+             {
+                 if(u->at(unit))
+                 {
+                     return false;
+                 }
+             }
              return true;
 
 
-         }
+     }
 

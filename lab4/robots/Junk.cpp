@@ -37,3 +37,8 @@ void Junk::doCrash(){
 bool Junk::isToBeJunked() const{
     return false;
 }
+
+ Junk* Junk::clone() const
+    {
+        return new Junk(*this);
+    }
