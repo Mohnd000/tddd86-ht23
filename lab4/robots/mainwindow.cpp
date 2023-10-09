@@ -163,6 +163,10 @@ void MainWindow::processMove(bool waiting) {
     }else if(!gameState.someRobotsAlive()) { // won level
         numberOfRobots = std::min(MAX_ROBOTS, numberOfRobots + ROBOTS_INC);
         gameState = GameState(numberOfRobots);
+
+        GameState tmp = gameState;
+        gameState = tmp;
+
         gameState.draw(scene);
         ++level;
         displayLevel();
@@ -193,6 +197,10 @@ void MainWindow::resetGame() {
     level = 1;
     numberOfRobots = MIN_ROBOTS;
     gameState = GameState(numberOfRobots);
+
+    GameState tmp = gameState;
+    gameState = tmp;
+
     gameState.draw(scene);
     displayScore();
     displayLevel();
