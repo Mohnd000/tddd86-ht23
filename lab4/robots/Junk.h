@@ -18,9 +18,6 @@ public:
     */
     void draw(QGraphicsScene* scene) const override;
 
-
-    ///////////////////////////// detta har vi lagt till
-
     void moveTowards(const Point&) override;
 
     bool isAlive() const override;
@@ -31,7 +28,6 @@ public:
 
     virtual Junk* clone() const override;
 
-    /////////////////////////////
 
 
 

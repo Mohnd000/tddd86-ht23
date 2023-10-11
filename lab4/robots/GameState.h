@@ -3,6 +3,9 @@
  * Ported to Qt and adapted for TDDD86, 2015.
  *
  * Maintains the game state:  Location of all robots, junk and hero.
+ *
+ * /albal207
+ * /mohal172
  */
 
 #ifndef GAMESTATE_H
@@ -83,24 +86,10 @@ public:
   std::vector<Unit*> copyUnits();
 
 
-//    virtual GameState* clone() const override
-//        {
-//            return new GameState(*this);
-//        }
-
-
-
 private:
-  //  std::vector<Robot> robots;  // the robots
-  //  std::vector<Junk> junks;    // robots that have turned to junk
-    ///////// detta la vi till
+
     std::vector<Unit*> units;
-   // std::vector<Unit*> copyUnitss;
-
-
-
-
-    Hero hero;                  // the hero
+    Hero hero; // the hero
 
     // private helpers
     bool isEmpty(const Unit& unit) const;

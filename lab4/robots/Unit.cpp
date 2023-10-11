@@ -72,7 +72,6 @@ bool Unit::isToBeJunked() const{
 }
 
 void Unit::draw(QGraphicsScene *scene) const {
-
 }
 
 

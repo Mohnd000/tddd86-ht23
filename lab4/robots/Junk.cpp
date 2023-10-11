@@ -15,14 +15,9 @@ void Junk::draw(QGraphicsScene *scene) const {
                              JUNK_RADIUS, JUNK_RADIUS), QPen(), QBrush(JUNK_COLOR));
 }
 
-///////////////////////////////// detta la vi
 
 void Junk::moveTowards(const Point& p) {
-//    if (x > p.x) x--;
-//    if (x < p.x) x++;
-//    if (y > p.y) y--;
-//    if (y < p.y) y++;
-//    checkBounds();
+
 }
 
 bool Junk::isAlive() const{
@@ -38,7 +33,6 @@ bool Junk::isToBeJunked() const{
     return false;
 }
 
- Junk* Junk::clone() const
-    {
-        return new Junk(*this);
-    }
+ Junk* Junk::clone() const{
+     return new Junk(*this);
+}

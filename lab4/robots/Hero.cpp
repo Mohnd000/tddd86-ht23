@@ -15,7 +15,6 @@ void Hero::draw(QGraphicsScene *scene) const {
 }
 
 
- Hero* Hero::clone() const
-    {
-        return new Hero(*this);
-    }
+Hero* Hero::clone() const{
+    return new Hero(*this);
+}

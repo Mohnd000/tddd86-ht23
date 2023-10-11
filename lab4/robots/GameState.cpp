@@ -13,85 +13,83 @@ using namespace std;
 
 GameState::GameState(int numberOfRobots) {
 
-   for(int i = 0; i < numberOfRobots; i++)
-   {
-        Unit* unit = new Robot();
-
-        units.push_back(unit);
-    }
-
-    teleportHero();
+   for(int i = 0; i < numberOfRobots; i++){
+       Unit* unit = new Robot();
+       while(!isEmpty(*unit)){
+           delete unit;
+           unit = new Robot();
+       }
+       units.push_back(unit);
+   }
+   teleportHero();
 }
 
-GameState::GameState(const GameState &gameState)
-{
-    for(Unit* unit: gameState.units)
-    {
+GameState::GameState(const GameState &gameState){
 
+    for(Unit* unit: gameState.units){
         Unit* copyUnit = unit->clone();
         units.push_back(copyUnit);
     }
 }
 
-GameState::~GameState()
-{
-    for(Unit* unit: units)
-    {
+GameState::~GameState(){
+
+    for(Unit* unit: units){
         delete unit;
     }
 }
 
-GameState& GameState::operator=(const GameState &gameState)
-{
+GameState& GameState::operator=(const GameState &gameState){
 
     if(this == &gameState) return *this;
 
-    for(Unit* unit: units)
-    {
+    for(Unit* unit: units){
         delete unit;
     }
 
     units.clear();
 
-    for(Unit* unit: gameState.units)
-    {
+    for(Unit* unit: gameState.units){
         Unit* copyUnit = unit->clone();
         units.push_back(copyUnit);
     }
-return *this;
+    return *this;
 }
 
 void GameState::draw(QGraphicsScene *scene) const {
+
     scene->clear();
     hero.draw(scene);
 
     for (const Unit* unit: units){
-             unit->draw(scene);
-         }
-     }
+        unit->draw(scene);
+    }
+}
 
 void GameState::teleportHero() {
-         do hero.teleport();
-         while (!isEmpty(hero));
-     }
+    do hero.teleport();
+    while (!isEmpty(hero));
+}
 
 void GameState::moveRobots() {
-         for(Unit* unit: units)
-             unit->moveTowards(hero.asPoint());
-     }
+    for(Unit* unit: units)
+        unit->moveTowards(hero.asPoint());
+}
 
 void GameState::updateCrashes() {
-         for(unsigned i=0; i < units.size(); ++i){
-             for(unsigned j=i+1; j < units.size(); ++j){
-                 if(units[i]->at(*units[j])){
-                     units[i]->doCrash();
-                     units[j]->doCrash();
-                 }
-             }
-         }
-     }
+
+    for(unsigned i=0; i < units.size(); ++i){
+        for(unsigned j=i+1; j < units.size(); ++j){
+            if(units[i]->at(*units[j])){
+                units[i]->doCrash();
+                units[j]->doCrash();
+            }
+        }
+    }
+}
 
 int GameState::countToBeJunked()const{
+
     int numberDestroyed =0;
     for(unsigned i=0; i < units.size(); ++i)
         if(units[i]->isToBeJunked())
@@ -100,6 +98,7 @@ int GameState::countToBeJunked()const{
 }
 
 void GameState::junkTheCrashed(){
+
     for(unsigned i=0; i < units.size(); ++i){
         if (units[i]->isToBeJunked()) {
             Unit* oldRobot = units[i];
@@ -110,6 +109,7 @@ void GameState::junkTheCrashed(){
 }
 
 bool GameState::someRobotsAlive() const {
+
     for(unsigned i=0; i < units.size(); ++i)
         if(units[i]->isAlive())
             return true;

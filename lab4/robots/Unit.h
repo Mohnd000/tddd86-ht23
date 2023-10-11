@@ -46,26 +46,18 @@ public:
     * Take one step closer to point
     */
     virtual void moveTowards(const Point&);
-    ///////////////////////////// detta har vi lagt till
+
+    virtual bool isAlive() const;
+
+    virtual void doCrash();
+
+    virtual bool isToBeJunked() const;
+
+    virtual void draw(QGraphicsScene* scene) const;
+
+    virtual Unit* clone() const = 0;
 
 
-
-   virtual bool isAlive() const;
-
-
-   virtual void doCrash();
-
-
-   virtual bool isToBeJunked() const;
-
-
-
-   virtual void draw(QGraphicsScene* scene) const;
-
-   virtual Unit* clone() const = 0;
-
-
-    /////////////////////////////
     /*
     * Teleport. Does not check for collision
     */
