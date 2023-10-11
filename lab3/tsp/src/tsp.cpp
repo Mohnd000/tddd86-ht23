@@ -15,9 +15,6 @@
 #include "Point.h"
 #include "Tour.h"
 
-
-
-
 int main(int argc, char *argv[]) {
 
     QApplication a(argc, argv);
@@ -41,41 +38,18 @@ int main(int argc, char *argv[]) {
     view->show();
 
 
-    Point aa(100.0, 100.0);
-    Point bb(500.0, 100.0);
-    Point cc(500.0, 500.0);
-    Point dd(100.0, 500.0);
-
-
-
-
-
-    Point aaa(110.0, 225.0);
-    Point b(161.0, 280.0);
-    Point c(325.0, 554.0);
-    Point d(490.0, 285.0);
-    Point e(157.0, 443.0);
-    Point f(283.0, 379.0);
-    Point g(397.0, 566.0);
-    Point h(306.0, 360.0);
-    Point i(343.0, 110.0);
-    Point j(552.0, 199.0);
-
-
-
-
-
 
     // run insertion heuristic
-    Tour tour = Tour( aaa,b,c,d,e,f,g,h,i,j);
+    Tour tour = Tour();
     double x;
     double y;
     while (input >> x >> y) {
         Point p(x, y);
         tour.insertSmallest(p);
+        //tour.insertNearest(p);
         //uncomment the 4 lines below to animate
 //        tour.draw(scene);
-//        std::chrono::milliseconds dura(50);
+//        std::chrono::milliseconds dura(1);
 //        std::this_thread::sleep_for(dura);
 //        a.processEvents();
     }

@@ -1,8 +1,9 @@
-// This is the .h file you will edit and turn in.
-// We have provided a skeleton for you,
-// but you must finish it as described in the spec.
-// Also remove these comments here and add your own, as well as on the members.
-// TODO: remove this comment header
+/*
+ * Headers file of tour that contains a class of all the functions in tour.cpp
+ *
+ * /albal207
+ * /mohal172
+*/
 
 #ifndef TOUR_H
 #define TOUR_H
@@ -14,7 +15,7 @@ class Tour {
 
 public:
 
-    Tour(Point a, Point b,Point c, Point d,Point e, Point f,Point g, Point h,Point i, Point j);
+    Tour();
     ~Tour();
     void show();
     void draw(QGraphicsScene* scene);
@@ -25,8 +26,8 @@ public:
 
 private:
 
+    // The head node
     Node* head = nullptr;
-
 };
 
 #endif // TOUR_H

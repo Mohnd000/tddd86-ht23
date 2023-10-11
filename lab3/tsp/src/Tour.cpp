@@ -1,367 +1,230 @@
-// This is the .cpp file you will edit and turn in.
-// We have provided a skeleton for you,
-// but you must finish it as described in the spec.
-// Also remove these comments here and add your own.
-// TODO: remove this comment header
+/*
+ * This code is about solving the infamous travels sales problem using linked lists.
+ *
+ * /albal207
+ * /mohal172
+*/
 
 #include <iostream>
 #include "Tour.h"
 #include "Node.h"
 #include "Point.h"
 #include <cmath>
-
-
 using namespace std;
 
+/*
+ * Empty function dedicated to creating the tour,
+ * however tour is defined in the headers file (Tour.h)
+*/
+Tour::Tour(){}
 
-
-Tour::Tour(Point a, Point b,Point c, Point d,Point e, Point f,Point g, Point h,Point i, Point j)
-{
-    // TODO: write this member create an empty tour
-
-//ttttttttttttttttttttt
-
-   // cout << this->size() << endl;
-
-//    Node * next = nullptr;
-
-//    Node dPos = Node(d,next);
-//    Node* pD = &dPos;
-
-//    Node cPos = Node(c,next);
-//    Node* pC = &cPos;
-
-//    Node bPos = Node(b,next);
-//    Node* pB = &bPos;
-
-//    Node aPos = Node(a,next);
-//    Node* pA = &aPos;
-
-//    dPos.next= pA;
-//    cPos.next= pD;
-//    bPos.next= pC;
-//    aPos.next= pB;
-
-
-
-//    if()
-
-
-
-
-////////////////////////////// tur med en punkt//////////////////////////////////
-//head = new Node(a,nullptr);
-//head->next = head;
-////////////////////////////////////////////////////////////////////////////////
-
-
-
-////////////////////////////// tur med två punkt//////////////////////////////////
-
-//Node* pD = new Node(d,nullptr);
-//head = new Node(a,pD);
-//pD->next = head;
-
-
-////////////////////////////////////////////////////////////////////////////////
-
-
-//Node* pJ = new Node(j,nullptr);
-//Node* pI = new Node(i,pJ);
-//Node* pH = new Node(h,pI);
-//Node* pG = new Node(g,pH);
-//Node* pF = new Node(f,pG);
-//Node* pE = new Node(e,pF);
-
-//Node* pD = new Node(d,pE);
-//Node* pC = new Node(c,pD);
-//Node* pB = new Node(b,pC);
-//head = new Node(a,pB);
-
-//pJ->next = head;
-
-//    cout << pA << " A"<< endl;
-//     cout << pB << " B"<< endl;
-//      cout << pC << " C"<< endl;
-//       cout << pD << " D"<< endl;
-
-
-
-
-}
-
+/*
+ * A destructor that makes sure that everything is deleted
+ * afte closing the program
+*/
 Tour::~Tour()
 {
-    // TODO: write this member free all memory used by list node
-
-
         Node* currentNode = head;
-        if(currentNode != nullptr){
-        currentNode = currentNode->next;
-        delete currentNode;
+        Node* temp = nullptr;
 
-        while (currentNode != head )
+        if(currentNode != nullptr){
+        do
             {
-                currentNode = currentNode->next;
+                temp = currentNode->next;
                 delete currentNode;
+                currentNode = temp;
             }
-        cout << "deleted bby" << endl;
+        while (currentNode != head );
         }
 }
 
-void Tour::show()
-{
-    // TODO: write this member print the tour to standard output
-
+/*
+ * A function that prints the position of all nodes in the tour
+*/
+void Tour::show(){
    Node* currentNode = head;
 
-
    if (currentNode != nullptr){
-   cout << currentNode->point << " " << endl;
-
-
-   currentNode = currentNode->next;
+       cout << currentNode->point << " " << endl;
+       currentNode = currentNode->next;
+   }
+   while (currentNode != head ){
+       cout << currentNode->point << " " << endl;
+       currentNode = currentNode->next;
+   }
 }
 
-   while (currentNode != head )
-       {
-           cout << currentNode->point << " " << endl;
-
-
-           currentNode = currentNode->next;
-
-       }
-
-}
-
-void Tour::draw(QGraphicsScene *scene)
-{
-    // TODO: write this member draw the tour on scene
-
-
+/*
+ * A function that draws the tour, by drawing lines between the nodes
+*/
+void Tour::draw(QGraphicsScene *scene){
     Node* currentNode = head;
+    int xPos;
+    int yPos;
 
-    int x1;
-    int y1;
+    //Check if the linked list is not empty
+    //If so, it saves the coordinates of the point saved in the node
     if (currentNode != nullptr){
-        x1 = currentNode->point.x;
-        y1 = currentNode->point.y;
+        xPos = currentNode->point.x;
+        yPos = currentNode->point.y;
         currentNode = currentNode->next;
 
-    while (currentNode != head )
-        {
-        scene->addLine(x1, y1, currentNode->point.x, currentNode->point.y);
-        x1 = currentNode->point.x;
-        y1 = currentNode->point.y;
-        currentNode = currentNode->next;
+        //Runs through the linked lis, and draws every point.
+        while (currentNode != head ){
+            scene->addLine(xPos, yPos, currentNode->point.x, currentNode->point.y);
+            xPos = currentNode->point.x;
+            yPos = currentNode->point.y;
+            currentNode = currentNode->next;
         }
-    scene->addLine(x1, y1, head->point.x, head->point.y);
-}
-//QPen pen(Qt::red);
-//pen.setWidth(100);
-
-
-
+        scene->addLine(xPos, yPos, head->point.x, head->point.y);
+    }
 }
 
-int Tour::size()
-{
-    // TODO: write this member number of points on tour
+
+/*
+ * Calculate how many nodes there is in the tour
+*/
+int Tour::size(){
 
     int tourSize = 0;
     Node* currentNode = head;
 
-
-
     if(currentNode==nullptr){
-
-
         return tourSize;
     }
 
     tourSize++;
     currentNode = currentNode->next;
-    while (currentNode != head )
-        {
-            currentNode = currentNode->next;
-            tourSize++;
-        }
+    while (currentNode != head ){
+        currentNode = currentNode->next;
+        tourSize++;
+    }
     return tourSize;
 }
 
-double Tour::distance()
-{
-    // TODO: write this member return the total distance of the tour
 
+/*
+ * Calculate the length of the tour
+*/
+double Tour::distance(){
     double result = 0;
-
     Node* currentNode = head;
 
-
     if (head != nullptr){
-    double x1 = currentNode->point.x;
-    double y1 = currentNode->point.y;
-
-    currentNode = currentNode->next;
-
-    for(int i =0; i < this->size();i++){
-
-        result += currentNode->point.distanceTo(currentNode->next->point);
-
-      //  result += pow(pow((currentNode->point.x - x1 ),2) + pow(currentNode->point.y - y1 , 2 ) ,0.5) ;
-
-
-
-//        result += (abs(x1 - currentNode->point.x) + abs(y1 -  currentNode->point.y)) ;
-        x1 = currentNode->point.x;
-        y1 = currentNode->point.y;
+        double xPos = currentNode->point.x;
+        double yPos = currentNode->point.y;
         currentNode = currentNode->next;
-    }}
+
+        for(int i =0; i < this->size();i++){
+            result += currentNode->point.distanceTo(currentNode->next->point);
+            xPos = currentNode->point.x;
+            yPos = currentNode->point.y;
+            currentNode = currentNode->next;
+        }
+    }
     return result;
 }
 
-void Tour::insertNearest(Point p)
-{
-    // TODO: write this member insert p using nearest neighbor heuristic
 
+/*
+ * This function inserts the input point P to the nearest point in the tour.
+*/
+void Tour::insertNearest(Point p){
     Node* nearestNode;
     Node* currentNode = head;
 
     double nearestDistance ;
-    double x1;
-    double y1;
+    double xPos;
+    double yPos;
 
-
-    // Testar om head(toppen av linkäde listan ) är null
-    // Om det är ej null, då  tar vi det närmaste avståndet mellan head och den inmata punkten (p)
-
+    // Tests if head (the top of the linked list) is null.
+    // If it is not null, then we take the closest distance between head and the input point (p)
     if (head != nullptr){
-
         nearestDistance = p.distanceTo(head->point);
-
-      //  nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
         nearestNode = currentNode;
         currentNode = currentNode->next;
-        x1 = currentNode->point.x;
-        y1 = currentNode->point.y;
+        xPos = currentNode->point.x;
+        yPos = currentNode->point.y;
     }
-    //Börjar med att ta avståndet mellan den inmata punkten och alla punkter som finns på turren
-    while (currentNode != head )
-        {
+
+    //Starts by taking the distance between the input point and all points on the tour
+    while (currentNode != head ){
         double distance = p.distanceTo(currentNode->point);
-     //  double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
-     // Uppdatera den närmaste avsånd och den närmast nod
+
+        // Update the nearest distance and the nearest node.
         if( distance < nearestDistance){
-        nearestDistance = distance;
-        nearestNode = currentNode;
-        }
-        //Ta en ny nod
-            currentNode = currentNode->next;
-            x1 = currentNode->point.x;
-            y1 = currentNode->point.y;
+            nearestDistance = distance;
+            nearestNode = currentNode;
         }
 
-    // Om head är töm, skapa en head från den inmata punkten och låt den peka på sig själv
-    //ANNARS skapa en helt ny nod av de inmatta punkten och lägg den efter den närmaste noden
+        //Take a new node
+        currentNode = currentNode->next;
+        xPos = currentNode->point.x;
+        yPos = currentNode->point.y;
+    }
+
+    // If head is empty, create a head from the input point and let it point to itself.
+    // OTHERWISE create a completely new node from the entered point and place it after the nearest node.
     if(head == nullptr){
         head = new Node(p,nullptr);
         head->next = head;
-    }
-else{
-    Node* pN = new Node(p,nearestNode->next);
-    nearestNode->next = pN;
+    }else{
+        Node* pN = new Node(p,nearestNode->next);
+        nearestNode->next = pN;
     }
 }
 
-void Tour::insertSmallest(Point p)
-{
-    // TODO: write this member insert p using smallest increase heuristic
-        /*
-         * Like Nearest Insertion,
-         * Cheapest Insertion also begins with two cities.
-         * It then finds the city not already in the tour that when placed between two connected cities
-         * in the subtour will result in the shortest possible tour.
-         * It inserts the city between the two connected cities,
-         * and repeats until there are no more insertions left.*/
+/*
+ * This function inserts the input point P based on the length of the tour.
+ * It chooses the smallest length possible.
+*/
+void Tour::insertSmallest(Point p){
+    Node* nearestNode;
+    Node* currentNode = head;
 
-        Node* nearestNode;
-        Node* currentNode = head;
+    double firstDistance;
+    double secondDistance;
+    double thirdDistance;
+    double tourLength;
 
-        double tourlangdtotal = this->distance();
-        double tourLangd0 =  this->distance();
-        double nearestDistance ;
-        double x1;
-        double y1;
+    if(head == nullptr){
+        head = new Node(p,nullptr);
+        head->next = head;
+        return;
+    }
 
-        double distance;
-        double distance2;
-        double distance3;
-        double tourLangd;
+    // Calculate the distance between the input p and the currentNodes position
+    firstDistance = p.distanceTo(currentNode->point);
 
-        // Testar om head(toppen av linkäde listan ) är null
-        // Om det är ej null, då  tar vi det närmaste avståndet mellan head och den inmata punkten (p)
+    // Calculate the distance between the input p and the next currentNodes position
+    secondDistance = p.distanceTo(currentNode->next->point);
 
-        if (head != nullptr){
+    // Calculate the distance between the currentNodes position and the next currentNodes position
+    thirdDistance = currentNode->point.distanceTo(currentNode->next->point);
 
-            nearestDistance =  p.distanceTo(head->point);
-            // nearestDistance = pow(pow((p.x - head->point.x),2) + pow(p.y- head->point.y,2),0.5) ;
+    // Calculate the triangleLength between the currentNodes position to p and to the next currentNodes position
+    // then deletes the thirdDistance
+    double triangleLength =  secondDistance + firstDistance - thirdDistance;
+
+    nearestNode = currentNode;
+    currentNode = currentNode->next;
+
+    // Calculate every possible combination of the triangleLength.
+    while (currentNode != head ){
+        firstDistance  = p.distanceTo(currentNode->point);
+        secondDistance = p.distanceTo(currentNode->next->point);
+        thirdDistance = currentNode->point.distanceTo(currentNode->next->point);
+        tourLength = secondDistance + firstDistance - thirdDistance ;
+
+        // Updates to the smallest triangleLength and the nearest node.
+        if( tourLength < triangleLength){
+            triangleLength = tourLength;
             nearestNode = currentNode;
-            currentNode = currentNode->next;
-            x1 = currentNode->point.x;
-            y1 = currentNode->point.y;
-
         }
+        currentNode = currentNode->next;
+    }
 
-        //Börjar med att ta avståndet mellan den inmata punkten och alla punkter som finns på turren
+    Node* pN = new Node(p,nearestNode->next);
+    nearestNode->next = pN;
 
-
-        while (currentNode != head )
-
-            {
-
-
-            distance = p.distanceTo(currentNode->point);
-
-            distance2 = p.distanceTo(currentNode->next->point);
-            distance3 = currentNode->point.distanceTo(currentNode->next->point);
-
-        // double distance = pow(pow((p.x - x1 ),2) + pow(p.y - y1 , 2 ) ,0.5) ;
-        // double distance2 = pow(pow((p.x - currentNode->next->point.x ),2) + pow(p.y - currentNode->next->point.y , 2 ) ,0.5) ;
-        // double distance3 = pow(pow((currentNode->point.x - currentNode->next->point.x ),2) + pow(currentNode->point.y - currentNode->next->point.y , 2 ) ,0.5) ;
-
-            tourLangd = tourlangdtotal - distance3 +distance2 + distance;
-
-        // Uppdatera den närmaste avsånd och den närmast nod
-
-            if( (tourLangd0 == tourlangdtotal ) || (tourLangd < tourLangd0)){
-            tourLangd0 = tourLangd;
-            nearestNode = currentNode;
-
-            }
-
-
-            //Ta en ny nod
-                Node*  currentNode1 = currentNode->next;
-                Node*  currentNode2 = currentNode1->next;
-                currentNode = currentNode2->next;
-
-                x1 = currentNode->point.x;
-                y1 = currentNode->point.y;
-
-            }
-
-        // Om head är töm, skapa en head från den inmata punkten och låt den peka på sig själv
-        //ANNARS skapa en helt ny nod av de inmatta punkten och lägg den efter den närmaste noden
-
-        if(head == nullptr){
-            head = new Node(p,nullptr);
-            head->next = head;
-        }
-
-    else{
-
-        Node* pN = new Node(p,nearestNode->next);
-        nearestNode->next = pN;
-
-        }
 }
