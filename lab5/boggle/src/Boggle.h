@@ -14,21 +14,32 @@
 
 
 using namespace std;
+extern string board;
 
 class Boggle {
+
 public:
     const string DICTIONARY_FILE = "EnglishWords.dat";
     const int MIN_WORD_LENGTH = 4;
     const int BOARD_SIZE = 4;
 
 
+
+
+
     // TODO: decide the public member functions and declare them
 
     string boardOfLetters();
+    string findNighbours(char c);
+    bool isValid( char i);
+    string findWord2(vector<char> chars, string board, char c);
+    void checkInDic(string chars,char c);
+    void boardChecking();
 
 
 private:
     // TODO: decide the private member variables/functions and declare them
+
 
 };
 

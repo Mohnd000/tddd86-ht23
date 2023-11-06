@@ -10,57 +10,160 @@
 #include "bogglemain.h"
 #include "strlib.h"
 
+#include "lexicon.h"
+#include <unordered_set>
+
 
 // TODO: include any other header files you need
 
-const string letters= "abcdefghijklmnobqrstuvwxyz";
+
+//static string board;
+
+
+const string letters= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /*
  * Plays one game of Boggle using the given boggle game state object.
  */
 void playOneGame(Boggle& boggle) {
     // TODO: implement this function (and add any other functions you like to help you)
 
-int boardWholeSize = boggle.boardOfLetters().size();
-string board;
 
-bool myBool = false;
 
-while(!myBool){
 
-    if (!yesOrNo("Do you want to generate a random board? (y/n)")){
 
-        cout <<"To create the board, please input a string of 16 letters, repressenting the board from left to right, top to bottom. "<< endl;
-        myBool = true;
-        cin >> board;
-        for (char c :board) {
-            if(letters.find(c)>25){
-                cout << "Only letters allowed!" << endl;
+
+    boardWriting(boggle);
+
+
+   //boggle.boardChecking();
+
+
+    chooseWord(boggle);
+
+
+    cout << "123" << endl;
+}
+
+
+void boardWriting(Boggle& boggle){
+
+
+
+
+
+
+    bool myBool = false;
+
+    while(!myBool){
+
+        if (!yesOrNo("Do you want to generate a random board? (y/n)")){
+
+            cout <<"To create the board, please input a string of 16 capital letters, repressenting the board from left to right, top to bottom. "<< endl;
+            myBool = true;
+            cin >> board;
+            for (char c :board) {
+                if(letters.find(c)>25){
+                    myBool = false;
+                }
+            }
+            if(myBool == false)cout << "Only letters allowed!" << endl;
+
+            else if(board.size()!=16){
+                cout << "The board should be exaxtly 16 letters, try with another configuration! " << endl;
                 myBool = false;
             }
+        }else{
+
+            cout << "zeeeeeeeeeeeeeeeeb "<< endl;
+
+            myBool = true;
+           // board = boggle.boardOfLetters();
         }
-        if(board.size()!=16){
-            cout << "The board should be exaxtly 16 letters, try with another configuration! " << endl;
-            myBool = false;
-        }
-    }else{
-        myBool = true;
-        board = boggle.boardOfLetters();
     }
-}
 
-clearConsole();
-cout << "It's your turn! "<<endl;
+    clearConsole();
+    cout << "It's your turn! "<<endl;
+    boardPrinting(boggle);
 
-for(int i=0;i < boardWholeSize;i++){
-    cout << board[i];
-    if ((i+1) % boggle.BOARD_SIZE == 0)cout<<endl;
-
-}
 
 
 
 
 }
+
+
+
+void boardPrinting(Boggle boggle){
+    int boardWholeSize = boggle.boardOfLetters().size();
+
+
+    for(int i=0;i < boardWholeSize;i++){
+        cout << board[i];
+        if ((i+1) % boggle.BOARD_SIZE == 0)cout<<endl;
+
+    }
+
+
+}
+
+
+void chooseWord(Boggle boggle){
+
+
+    vector<string> playersWords;
+    string word = "";
+
+
+    while(true){
+
+        cout << "Type a word (or press Enter to end your turn): ";
+
+        getline(cin, word);
+
+
+
+        int minWordLenght = boggle.MIN_WORD_LENGTH;
+        int lettersInWord = word.size();
+
+        int wordsQuantity = playersWords.size();
+        bool checkForUsedWords = false;
+
+        //if(word=="")cout << "222222222222222"<< endl;;
+
+        for(int i =0; i < wordsQuantity ; i++){
+            if(playersWords[i] == word){
+                checkForUsedWords = true;
+            }
+        }
+
+        if(checkForUsedWords){
+             cout << "The word is already used! " << endl;
+             boardPrinting(boggle);
+        }else if(lettersInWord < minWordLenght){
+            cout << "The word must contain at least 4 letters! " << endl;
+            boardPrinting(boggle);
+        }else if(!Lexicon(boggle.DICTIONARY_FILE).contains(word)){
+            cout << "The word must be an english word! " << endl;
+            boardPrinting(boggle);
+        }else{
+            playersWords.push_back(word);
+            boardPrinting(boggle);
+        }
+
+
+
+
+
+
+
+    }
+
+
+
+
+}
+
+
 
 /*
  * Erases all currently visible text from the output console.
@@ -75,9 +178,7 @@ void clearConsole() {
 }
 
 
-void restart(Boggle ){
-    boggle.
-}
+
 
 
 

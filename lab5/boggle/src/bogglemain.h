@@ -18,4 +18,10 @@ void playOneGame(Boggle& boggle);
 bool yesOrNo(string prompt);
 void clearConsole();
 
+void boardWriting(Boggle& boggle);
+void boardPrinting(Boggle boggle);
+void chooseWord(Boggle boggle);
+
+
+
 #endif
