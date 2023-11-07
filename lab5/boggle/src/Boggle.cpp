@@ -26,7 +26,6 @@ static string CUBES[NUM_CUBES] = {        // the letters on all 6 sides of every
    "EIOSST", "ELRTTY", "HIMNQU", "HLNNRZ"
 };
 // TODO: implement the members you declared in Boggle.h
-string board;
 
 
 string Boggle::boardOfLetters(){
@@ -44,6 +43,17 @@ string Boggle::boardOfLetters(){
     return board;
 }
 
+void Boggle::addToLex(){
+
+    Lexicon l;
+    l.addWordsFromFile(DICTIONARY_FILE);
+    for(string word:l){
+
+        if(word.size() >= 4){
+            lex.add(word);
+        }
+    }
+}
 
 void Boggle::boardChecking(){
 
@@ -66,20 +76,14 @@ string Boggle::findNighbours(char c){
       [i8,  j9, k10,l11]
       [m12, n13,o14,p15]*/
 
+    cout << "C: "<< c << endl;
+
     int f[] = { -1, 1, -4, 4, -3, 3, -5, 5 };
     string chars;
-
-
         for(int j =0; j< 8; j++){
             //char visited = c;
 
-
-
-
             if (isValid( c) && 0 <= board.find(c)+f[j] && board.find(c)+f[j] < 16){
-
-
-
 
                 chars+= board[board.find(c) + f[j]];
 
@@ -91,6 +95,7 @@ string Boggle::findNighbours(char c){
 
             }*/
         }
+        cout << "C: "<< c << endl;
 
 
 
@@ -104,29 +109,17 @@ string Boggle::findNighbours(char c){
 void Boggle::checkInDic(string chars,char c){
 
 
-
-
     for(char letter : chars){
+        string prefixTry = prefix;
+        prefixTry += c;
+        prefixTry += letter;
 
-       string prefix;
-       prefix += c;
-        prefix += letter;
-
-
-
-
-                if(Lexicon(DICTIONARY_FILE).containsPrefix(prefix)){
-
-
-
-                    cout << "prefix: " << prefix << endl;
-                    break;
-
-                    findNighbours(letter);
-
-
-
-                }
+        if(lex.containsPrefix(prefixTry)){
+            prefix = prefixTry;
+            cout << "prefix: " << prefix << endl;
+            cout << "prefixTry: " << prefixTry << endl;
+            findNighbours(letter);
+        }
     }
 }
 

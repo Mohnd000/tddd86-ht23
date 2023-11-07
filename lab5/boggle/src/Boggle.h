@@ -11,10 +11,14 @@
 #include <string>
 // TODO: include any other header files you need
 #include <vector>
+#include"lexicon.h"
 
 
 using namespace std;
-extern string board;
+static string board;
+static string prefix;
+static Lexicon lex;
+
 
 class Boggle {
 
@@ -22,6 +26,8 @@ public:
     const string DICTIONARY_FILE = "EnglishWords.dat";
     const int MIN_WORD_LENGTH = 4;
     const int BOARD_SIZE = 4;
+
+
 
 
 
@@ -35,6 +41,8 @@ public:
     string findWord2(vector<char> chars, string board, char c);
     void checkInDic(string chars,char c);
     void boardChecking();
+
+    void addToLex();
 
 
 private:

@@ -29,13 +29,14 @@ void playOneGame(Boggle& boggle) {
 
 
 
-
+    boggle.addToLex();
+    cout <<"Done" << endl;
 
 
     boardWriting(boggle);
 
 
-   //boggle.boardChecking();
+   boggle.boardChecking();
 
 
     chooseWord(boggle);
@@ -74,10 +75,8 @@ void boardWriting(Boggle& boggle){
             }
         }else{
 
-            cout << "zeeeeeeeeeeeeeeeeb "<< endl;
-
-            myBool = true;
-           // board = boggle.boardOfLetters();
+           myBool = true;
+           board = boggle.boardOfLetters();
         }
     }
 
@@ -94,10 +93,10 @@ void boardWriting(Boggle& boggle){
 
 
 void boardPrinting(Boggle boggle){
-    int boardWholeSize = boggle.boardOfLetters().size();
+    //int boardWholeSize = boggle.boardOfLetters().size();
 
 
-    for(int i=0;i < boardWholeSize;i++){
+    for(int i=0;i < 16;i++){
         cout << board[i];
         if ((i+1) % boggle.BOARD_SIZE == 0)cout<<endl;
 
