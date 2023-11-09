@@ -11,6 +11,8 @@
 #include "strlib.h"
 
 #include "lexicon.h"
+#include <iostream>
+#include "map.h"
 
 
 using namespace std;
@@ -61,86 +63,149 @@ void Boggle::boardChecking(){
 //        findNighbours(c);
 //    }
 
-    findNighbours(board[5]);
+    for(int i = 0; i < NUM_CUBES;i++){
 
+        cout << "boardChecking!!!!1 " << endl;
 
+        findNighbours(i);
+
+    }
 }
 
-
-string Boggle::findNighbours(char c){
+void Boggle::findNighbours(int index){
 
     /*
-
       [a0,  b1, c2, d3]
       [e4,  f5, g6, h7]
       [i8,  j9, k10,l11]
       [m12, n13,o14,p15]*/
 
-    cout << "C: "<< c << endl;
+    visited.put(index,board[index]);
 
-    int f[] = { -1, 1, -4, 4, -3, 3, -5, 5 };
-    string chars;
+    cout << "C: "<< board[index] << endl;
+
+    int f[] = {-1,3,-5,-4,4,1,-3,5};
+    map<int,char> chars;
+
         for(int j =0; j< 8; j++){
-            //char visited = c;
 
-            if (isValid( c) && 0 <= board.find(c)+f[j] && board.find(c)+f[j] < 16){
+                    if(0 <= index+f[j] && index+f[j] < 16 &&   !visited.containsKey(index+f[j])  )  {
 
-                chars+= board[board.find(c) + f[j]];
+                        if (isValid(index)){
+                        //chars+= board[index + f[j]];
 
+                        chars.insert({index + f[j] , board[index + f[j]]});
 
-               //chars.push_back( board[board.find(c) + f[j]]);
-            } /*else{
+                        //chars->append(index + f[j]);
 
-                findWord2(chars, board, c  );
+                        }else{
+                        if(index % 2 == 0 && j > 2){
+                           // chars+= board[index + f[j]];
+                            chars.insert({index + f[j] , board[index + f[j]]});
+                        }else if (index % 2 != 0 && j < 5) {
+                            //chars+= board[index + f[j]];
+                            chars.insert({index + f[j] , board[index + f[j]]});
+                        }
+                        }
+                    }
+                }
 
-            }*/
-        }
-        cout << "C: "<< c << endl;
-
-
-
-      checkInDic(chars, c);
-
-
-
+        checkInDic(chars, index);
 }
 
 
-void Boggle::checkInDic(string chars,char c){
+void Boggle::checkInDic(map<int,char> chars,int index){
 
+    map<int,char>::iterator iterator = chars.begin();
 
-    for(char letter : chars){
+    while(iterator != chars.end()){
+        iterator++;
+
         string prefixTry = prefix;
-        prefixTry += c;
-        prefixTry += letter;
+        if(prefix == ""){
+
+            prefixTry += board[index];}
+
+            int i = iterator->first;
+            prefixTry += chars[i];
 
         if(lex.containsPrefix(prefixTry)){
             prefix = prefixTry;
             cout << "prefix: " << prefix << endl;
-            cout << "prefixTry: " << prefixTry << endl;
-            findNighbours(letter);
+          //  cout << "prefixTry: " << prefixTry << endl;
+            findNighbours(i);
         }
     }
 }
 
+bool Boggle::isWordOnBoard(string word){
 
 
+    int wordSize = board.size();
+    for (int i =0; i < wordSize-1; i++){
+        Map<int,char> nighbours = getNighbours(board.find(word[i]));
 
-bool Boggle::isValid(char i){
+
+        cout <<"word[i]: " << word[i] << endl;
+        cout <<"nighbours[c]: " << nighbours.get(board.find(word[i+1])) << endl;
+        if(!nighbours.containsKey(word[i+1]))
+            cout <<"done " <<  endl;
+
+         return false;
+
+    }
+    return true;
+}
+
+bool Boggle::isValid(int index){
     int g[] = { 0, 3, 4, 7, 8, 11, 12, 15 };
+    int placeInBoard = index;
 
     for (int j =0; j <8; j++){
-        if (board.find(i) == g[j] ){
+        if (placeInBoard == g[j] ){
             return false;
         }
     }
     return true;
 }
-string Boggle::findWord2(vector<char> chars, string board, char c){
 
-    cout << " findWord2 " << endl;
+
+Map<int,char> Boggle::getNighbours(int index){
+
+
+    visited.put(index,board[index]);
+
+
+
+    int f[] = {-1,3,-5,-4,4,1,-3,5};
+    Map<int,char> chars;
+
+        for(int j =0; j< 8; j++){
+
+                    if(0 <= index+f[j] && index+f[j] < 16 &&   !visited.containsKey(index+f[j])  )  {
+
+                        if (isValid(index)){
+                        //chars+= board[index + f[j]];
+
+                        chars.put(index + f[j] , board[index + f[j]]);
+
+                        //chars->append(index + f[j]);
+
+                        }else{
+                        if(index % 2 == 0 && j > 2){
+                           // chars+= board[index + f[j]];
+                            chars.put(index + f[j] , board[index + f[j]]);
+                        }else if (index % 2 != 0 && j < 5) {
+                            //chars+= board[index + f[j]];
+                            chars.put(index + f[j] , board[index + f[j]]);
+                        }
+                        }
+                    }
+                }
+        return chars;
 
 }
+
 
 
 

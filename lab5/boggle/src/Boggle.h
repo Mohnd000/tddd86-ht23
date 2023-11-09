@@ -12,12 +12,14 @@
 // TODO: include any other header files you need
 #include <vector>
 #include"lexicon.h"
+#include"map.h"
 
 
 using namespace std;
 static string board;
 static string prefix;
 static Lexicon lex;
+
 
 
 class Boggle {
@@ -29,18 +31,19 @@ public:
 
 
 
-
+    Map<int,char> visited;
 
 
 
     // TODO: decide the public member functions and declare them
 
     string boardOfLetters();
-    string findNighbours(char c);
-    bool isValid( char i);
-    string findWord2(vector<char> chars, string board, char c);
-    void checkInDic(string chars,char c);
+    void findNighbours(int index);
+    bool isValid(int index);
+    void checkInDic(map<int,char> chars,int index);
     void boardChecking();
+    bool isWordOnBoard(string word);
+    Map<int,char> getNighbours(int index);
 
     void addToLex();
 

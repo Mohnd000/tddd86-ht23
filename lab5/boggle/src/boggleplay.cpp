@@ -30,13 +30,13 @@ void playOneGame(Boggle& boggle) {
 
 
     boggle.addToLex();
-    cout <<"Done" << endl;
+    //cout <<"Done" << endl;
 
 
     boardWriting(boggle);
 
 
-   boggle.boardChecking();
+   //boggle.boardChecking();
 
 
     chooseWord(boggle);
@@ -47,11 +47,6 @@ void playOneGame(Boggle& boggle) {
 
 
 void boardWriting(Boggle& boggle){
-
-
-
-
-
 
     bool myBool = false;
 
@@ -93,15 +88,14 @@ void boardWriting(Boggle& boggle){
 
 
 void boardPrinting(Boggle boggle){
-    //int boardWholeSize = boggle.boardOfLetters().size();
+    int boardWholeSize = boggle.BOARD_SIZE * boggle.BOARD_SIZE;
 
 
-    for(int i=0;i < 16;i++){
+    for(int i=0;i < boardWholeSize;i++){
         cout << board[i];
         if ((i+1) % boggle.BOARD_SIZE == 0)cout<<endl;
 
     }
-
 
 }
 
@@ -119,15 +113,11 @@ void chooseWord(Boggle boggle){
 
         getline(cin, word);
 
-
-
         int minWordLenght = boggle.MIN_WORD_LENGTH;
         int lettersInWord = word.size();
 
         int wordsQuantity = playersWords.size();
         bool checkForUsedWords = false;
-
-        //if(word=="")cout << "222222222222222"<< endl;;
 
         for(int i =0; i < wordsQuantity ; i++){
             if(playersWords[i] == word){
@@ -144,22 +134,16 @@ void chooseWord(Boggle boggle){
         }else if(!Lexicon(boggle.DICTIONARY_FILE).contains(word)){
             cout << "The word must be an english word! " << endl;
             boardPrinting(boggle);
+        }else if(!boggle.isWordOnBoard(word)){
+            cout << "That word can't be formed on this board." << endl;
         }else{
             playersWords.push_back(word);
             boardPrinting(boggle);
+
+            cout << "Your words ("<< playersWords.size() <<"): {" << playersWords.front()<<"}" << endl;
+
         }
-
-
-
-
-
-
-
     }
-
-
-
-
 }
 
 
