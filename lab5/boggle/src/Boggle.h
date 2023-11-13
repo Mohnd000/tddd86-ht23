@@ -10,15 +10,18 @@
 #include <iostream>
 #include <string>
 // TODO: include any other header files you need
-#include <vector>
+
 #include"lexicon.h"
 #include"map.h"
+#include"grid.h"
+#include"vector.h"
+#include"set.h"
+
 
 
 using namespace std;
-static string board;
-static string prefix;
-static Lexicon lex;
+
+
 
 
 
@@ -29,27 +32,43 @@ public:
     const int MIN_WORD_LENGTH = 4;
     const int BOARD_SIZE = 4;
 
+    Set<string> playerWords;
 
 
-    Map<int,char> visited;
 
+    Grid<char> boardGrid;
+
+
+ void addToLex();
 
 
     // TODO: decide the public member functions and declare them
 
-    string boardOfLetters();
-    void findNighbours(int index);
-    bool isValid(int index);
-    void checkInDic(map<int,char> chars,int index);
-    void boardChecking();
-    bool isWordOnBoard(string word);
-    Map<int,char> getNighbours(int index);
+    Grid<char> boardOfLetters();
 
-    void addToLex();
+    //void checkInDic(map<int,char> chars,int index);
+    //void boardChecking();
+    bool isWordOnBoard(string & word);
+    //Map<int,char> getNighbours(int index);
+
+    void findWord();
+    Grid<char> boardToGrid(string & board);
+
+
 
 
 private:
     // TODO: decide the private member variables/functions and declare them
+
+    void findNeighbours(const pair<int,int>  & index);
+    void findWordRecursive();
+//char & c,
+
+     string prefix;
+     Lexicon lex;
+     Set<pair<int,int>> visited;
+     Set<string> words;
+     Map<pair<int,int>, char> neighbours;
 
 
 };

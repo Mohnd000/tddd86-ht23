@@ -21,6 +21,7 @@ void clearConsole();
 void boardWriting(Boggle& boggle);
 void boardPrinting(Boggle boggle);
 void chooseWord(Boggle boggle);
+void boardPrinting(Boggle boggle);
 
 
 

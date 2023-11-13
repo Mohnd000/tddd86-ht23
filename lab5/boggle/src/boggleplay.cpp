@@ -27,33 +27,21 @@ const string letters= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 void playOneGame(Boggle& boggle) {
     // TODO: implement this function (and add any other functions you like to help you)
 
-
-
-    boggle.addToLex();
-    //cout <<"Done" << endl;
-
-
     boardWriting(boggle);
-
-
-   //boggle.boardChecking();
-
-
+    boggle.addToLex();
     chooseWord(boggle);
 
-
-    cout << "123" << endl;
 }
 
 
 void boardWriting(Boggle& boggle){
 
     bool myBool = false;
+    string board;
+    Grid<char> boardGrid;
 
     while(!myBool){
-
         if (!yesOrNo("Do you want to generate a random board? (y/n)")){
-
             cout <<"To create the board, please input a string of 16 capital letters, repressenting the board from left to right, top to bottom. "<< endl;
             myBool = true;
             cin >> board;
@@ -67,60 +55,58 @@ void boardWriting(Boggle& boggle){
             else if(board.size()!=16){
                 cout << "The board should be exaxtly 16 letters, try with another configuration! " << endl;
                 myBool = false;
+            }else{
+                boardGrid=boggle.boardToGrid(board);
             }
         }else{
-
            myBool = true;
-           board = boggle.boardOfLetters();
+           board = "FYCLIOMGORILHJHU";
+
+                   //board ="ABDDRCSIIMINSETA";
+                   //board="ABCDEFGHIJKLMNOP";
+           boardGrid=boggle.boardToGrid(board);
+           //boardGrid = boggle.boardOfLetters();
         }
     }
-
     clearConsole();
     cout << "It's your turn! "<<endl;
     boardPrinting(boggle);
-
-
-
-
-
 }
-
-
 
 void boardPrinting(Boggle boggle){
-    int boardWholeSize = boggle.BOARD_SIZE * boggle.BOARD_SIZE;
 
-
-    for(int i=0;i < boardWholeSize;i++){
-        cout << board[i];
-        if ((i+1) % boggle.BOARD_SIZE == 0)cout<<endl;
-
+    stringstream board;
+    for(int i=0;i < boggle.BOARD_SIZE;i++){
+        for (int j=0; j < boggle.BOARD_SIZE; j++){
+            board<< boggle.boardGrid[i][j];
+        }
+        board <<"\n";
     }
-
+    cout << board.str();
 }
-
 
 void chooseWord(Boggle boggle){
 
 
-    vector<string> playersWords;
     string word = "";
 
+    int playerScore = 0;
 
     while(true){
-
         cout << "Type a word (or press Enter to end your turn): ";
-
         getline(cin, word);
 
+        if(word.empty())break;
         int minWordLenght = boggle.MIN_WORD_LENGTH;
         int lettersInWord = word.size();
 
-        int wordsQuantity = playersWords.size();
+
+
+        int wordsQuantity = boggle.playerWords.size();
         bool checkForUsedWords = false;
 
         for(int i =0; i < wordsQuantity ; i++){
-            if(playersWords[i] == word){
+            if(boggle.playerWords.contains(word)){
                 checkForUsedWords = true;
             }
         }
@@ -137,16 +123,16 @@ void chooseWord(Boggle boggle){
         }else if(!boggle.isWordOnBoard(word)){
             cout << "That word can't be formed on this board." << endl;
         }else{
-            playersWords.push_back(word);
+            boggle.playerWords.add(word);
             boardPrinting(boggle);
-
-            cout << "Your words ("<< playersWords.size() <<"): {" << playersWords.front()<<"}" << endl;
-
+            playerScore += lettersInWord - 3;
+            cout << "Your words ("<< boggle.playerWords.size() <<"): " << boggle.playerWords.toString() << endl;
+            cout << "Your score: ("<< playerScore <<")" << endl;
         }
     }
+    cout << "It's my turn!" << endl;
+    boggle.findWord();
 }
-
-
 
 /*
  * Erases all currently visible text from the output console.

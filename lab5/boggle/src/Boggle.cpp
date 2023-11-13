@@ -10,9 +10,9 @@
 #include "shuffle.h"
 #include "strlib.h"
 
-#include "lexicon.h"
-#include <iostream>
-#include "map.h"
+
+
+
 
 
 using namespace std;
@@ -30,191 +30,186 @@ static string CUBES[NUM_CUBES] = {        // the letters on all 6 sides of every
 // TODO: implement the members you declared in Boggle.h
 
 
-string Boggle::boardOfLetters(){
+Grid<char> Boggle::boardOfLetters(){
 
-    cout <<"boardOfLetters" << endl;
-
-    board = "";
+    boardGrid.resize(BOARD_SIZE,BOARD_SIZE);
     shuffle(CUBES,16);
-    for (int i = 0; i < NUM_CUBES; i++)
-    {
-        int j = randomInteger(0,CUBE_SIDES-1);
+    int i=0;
 
-         board += CUBES[i][j];
-    }
-    return board;
+    while (i < NUM_CUBES){
+        for (int x=0; x<BOARD_SIZE;x++){
+            for (int y=0; y<BOARD_SIZE;y++){
+                    int j = randomInteger(0,CUBE_SIDES-1);
+                    boardGrid.set(x,y,CUBES[i][j]);
+                    i++;
+                }
+            }
+        }
+    shuffle(boardGrid);
+    return boardGrid;
 }
 
+Grid<char> Boggle::boardToGrid(string & board){
+
+    boardGrid.resize(BOARD_SIZE,BOARD_SIZE);
+    int i=0;
+    int totalBoardSize = board.size();
+
+    while(i<totalBoardSize){
+        for (int x=0; x<BOARD_SIZE;x++){
+            for (int y=0; y<BOARD_SIZE;y++){
+                boardGrid.set(x,y,board[i]);
+                i++;
+                }
+            }
+    }
+    return boardGrid;
+}
+void Boggle::findWord(){
+
+    for(int i=0; i<BOARD_SIZE;i++){
+        for(int j=0;j<BOARD_SIZE;j++){
+
+            pair<int,int> index(i,j);
+            visited.clear();
+            visited.add(index);
+            findNeighbours(index);
+            prefix = boardGrid.get(i,j);
+            findWordRecursive();
+
+        }
+    }
+    cout << words.toString() << words.size() << endl;
+
+}
 void Boggle::addToLex(){
 
     Lexicon l;
     l.addWordsFromFile(DICTIONARY_FILE);
     for(string word:l){
-
-        if(word.size() >= 4){
+        for(char c:boardGrid){
+            if(word.size() >= 4  && word[0] == tolower(c)){
             lex.add(word);
-        }
-    }
+            }
+    }}
+
+
 }
-
-void Boggle::boardChecking(){
-
-//    for (char c : board){
-//        findNighbours(c);
-//    }
-
-    for(int i = 0; i < NUM_CUBES;i++){
-
-        cout << "boardChecking!!!!1 " << endl;
-
-        findNighbours(i);
-
-    }
-}
-
-void Boggle::findNighbours(int index){
+void Boggle::findNeighbours(const pair<int,int>  & index){
 
     /*
-      [a0,  b1, c2, d3]
+      [a0.0,  b1, c2, d3]
       [e4,  f5, g6, h7]
       [i8,  j9, k10,l11]
-      [m12, n13,o14,p15]*/
+      [m12, n13,o14,p15]
+*/
+    neighbours.clear();
+    string chars;
+    for(int i =-1; i<= 1; i++){
+        for(int j=-1;j<= 1;j++){
+            int x= index.first+i;
+            int y= index.second+j;
+            pair<int,int> newIndex(x,y);
+            if(0 <= x && x<boardGrid.nCols && 0 <= y && y<boardGrid.nRows && !visited.contains(newIndex)){
+                neighbours.put(newIndex,boardGrid.get(x,y));
+                chars+=boardGrid.get(x,y);
+            }
+        }
+    }
+       // cout << chars <<endl;
+    //return neighbours;
+}
+void Boggle::findWordRecursive(){
+    Lexicon usedPrefix;
+    Map<pair<int,int>, char> Oldneighbours = neighbours;
+    for ( const auto neighbourPair : Oldneighbours){
+        char letter = Oldneighbours.get(neighbourPair);
+        prefix += letter;
+        cout << "prefix: "<<prefix << endl;
 
-    visited.put(index,board[index]);
+        if (!usedPrefix.contains(prefix) & lex.containsPrefix(prefix) ) {
+            if (prefix.size() >= 4){
+                if(lex.contains(prefix) && !words.contains(prefix) && !playerWords.contains(prefix)){
+                    cout<< prefix << " exists  " <<   endl;
+                    words.add(prefix);
 
-    cout << "C: "<< board[index] << endl;
+                }
+                visited.add(neighbourPair);
+                findNeighbours(neighbourPair);
+                findWordRecursive();
 
-    int f[] = {-1,3,-5,-4,4,1,-3,5};
-    map<int,char> chars;
+            }else{
+                visited.add(neighbourPair);
+                findNeighbours(neighbourPair);
+                findWordRecursive();
+            }
+        }else{
+            usedPrefix.add(prefix);
+        }
+        prefix.pop_back();
+        visited.remove(neighbourPair);
+    }
+    cout << "Done" << endl;
+}
+bool Boggle::isWordOnBoard(string & word){
 
-        for(int j =0; j< 8; j++){
+    string wordCopy = word;
+    bool check  = false;
+    for(int i=0; i<BOARD_SIZE;i++){
+        for(int j=0;j<BOARD_SIZE;j++){
+            if(wordCopy[0] == boardGrid.get(i,j)){
+                pair<int,int> newIndex(i,j);
+                findNeighbours(newIndex);
+                for (const auto neighbour : neighbours){
+                    if (neighbours.get(neighbour) == wordCopy[1]){
+                        check = true;
+                        wordCopy.erase(0,1);
+                    }
+                }
+                if(!check){
+                    return false;
+                }else if (isWordOnBoard(wordCopy)){
+                    return true;
+                }
+            }
+        }
+    }
+    if( wordCopy.size()==1)return true;
+        return false;
+}
 
-                    if(0 <= index+f[j] && index+f[j] < 16 &&   !visited.containsKey(index+f[j])  )  {
 
-                        if (isValid(index)){
-                        //chars+= board[index + f[j]];
 
-                        chars.insert({index + f[j] , board[index + f[j]]});
+/*
+    int c = 0;
+    int wordSize = word.size()-1;
+    bool check  = false;
+    Map<pair<int,int>, char> firstNeighbours;
+    while(c < wordSize){
+        for(int i=0; i<BOARD_SIZE;i++){
+            for(int j=0;j<BOARD_SIZE;j++){
 
-                        //chars->append(index + f[j]);
 
-                        }else{
-                        if(index % 2 == 0 && j > 2){
-                           // chars+= board[index + f[j]];
-                            chars.insert({index + f[j] , board[index + f[j]]});
-                        }else if (index % 2 != 0 && j < 5) {
-                            //chars+= board[index + f[j]];
-                            chars.insert({index + f[j] , board[index + f[j]]});
+                if(word[c] == boardGrid.get(i,j)){
+
+                    pair<int,int> newIndex(i,j);
+                    firstNeighbours = findNeighbours(newIndex);
+                    for (const auto neighbour : firstNeighbours){
+                        if (firstNeighbours.get(neighbour) == word[c+1]){
+
+                            check = true;
                         }
-                        }
+                    }
+                    if(!check){
+                        return false;
                     }
                 }
 
-        checkInDic(chars, index);
-}
-
-
-void Boggle::checkInDic(map<int,char> chars,int index){
-
-    map<int,char>::iterator iterator = chars.begin();
-
-    while(iterator != chars.end()){
-        iterator++;
-
-        string prefixTry = prefix;
-        if(prefix == ""){
-
-            prefixTry += board[index];}
-
-            int i = iterator->first;
-            prefixTry += chars[i];
-
-        if(lex.containsPrefix(prefixTry)){
-            prefix = prefixTry;
-            cout << "prefix: " << prefix << endl;
-          //  cout << "prefixTry: " << prefixTry << endl;
-            findNighbours(i);
+            }
         }
+        c++;
     }
-}
-
-bool Boggle::isWordOnBoard(string word){
-
-
-    int wordSize = board.size();
-    for (int i =0; i < wordSize-1; i++){
-        Map<int,char> nighbours = getNighbours(board.find(word[i]));
-
-
-        cout <<"word[i]: " << word[i] << endl;
-        cout <<"nighbours[c]: " << nighbours.get(board.find(word[i+1])) << endl;
-        if(!nighbours.containsKey(word[i+1]))
-            cout <<"done " <<  endl;
-
-         return false;
-
-    }
-    return true;
-}
-
-bool Boggle::isValid(int index){
-    int g[] = { 0, 3, 4, 7, 8, 11, 12, 15 };
-    int placeInBoard = index;
-
-    for (int j =0; j <8; j++){
-        if (placeInBoard == g[j] ){
-            return false;
-        }
-    }
-    return true;
-}
-
-
-Map<int,char> Boggle::getNighbours(int index){
-
-
-    visited.put(index,board[index]);
-
-
-
-    int f[] = {-1,3,-5,-4,4,1,-3,5};
-    Map<int,char> chars;
-
-        for(int j =0; j< 8; j++){
-
-                    if(0 <= index+f[j] && index+f[j] < 16 &&   !visited.containsKey(index+f[j])  )  {
-
-                        if (isValid(index)){
-                        //chars+= board[index + f[j]];
-
-                        chars.put(index + f[j] , board[index + f[j]]);
-
-                        //chars->append(index + f[j]);
-
-                        }else{
-                        if(index % 2 == 0 && j > 2){
-                           // chars+= board[index + f[j]];
-                            chars.put(index + f[j] , board[index + f[j]]);
-                        }else if (index % 2 != 0 && j < 5) {
-                            //chars+= board[index + f[j]];
-                            chars.put(index + f[j] , board[index + f[j]]);
-                        }
-                        }
-                    }
-                }
-        return chars;
-
-}
-
-
-
-
-
-
-
-
-
-
+    return true;*/
 
 
 
