@@ -14,12 +14,6 @@
 #include <unordered_set>
 
 
-// TODO: include any other header files you need
-
-
-//static string board;
-
-
 const string letters= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /*
  * Plays one game of Boggle using the given boggle game state object.
@@ -37,37 +31,39 @@ void playOneGame(Boggle& boggle) {
 void boardWriting(Boggle& boggle){
 
     bool myBool = false;
-    string board;
+    string inputBoard;
     Grid<char> boardGrid;
+    if (!yesOrNo("Do you want to generate a random board? (y/n)")){
+        while(!myBool){
 
-    while(!myBool){
-        if (!yesOrNo("Do you want to generate a random board? (y/n)")){
-            cout <<"To create the board, please input a string of 16 capital letters, repressenting the board from left to right, top to bottom. "<< endl;
+            cout <<"Type the 16 letters to appear on the board: ";
             myBool = true;
-            cin >> board;
+            getline(cin, inputBoard);
+            string board = toUpperCase(inputBoard);
+
             for (char c :board) {
                 if(letters.find(c)>25){
                     myBool = false;
                 }
             }
-            if(myBool == false)cout << "Only letters allowed!" << endl;
+            if(myBool == false)cout << "That is not a valid 16-letter board String. Try again." << endl;
 
             else if(board.size()!=16){
-                cout << "The board should be exaxtly 16 letters, try with another configuration! " << endl;
+                cout << "That is not a valid 16-letter board String. Try again. " << endl;
                 myBool = false;
             }else{
                 boardGrid=boggle.boardToGrid(board);
             }
-        }else{
-           myBool = true;
-           board = "FYCLIOMGORILHJHU";
-
-                   //board ="ABDDRCSIIMINSETA";
-                   //board="ABCDEFGHIJKLMNOP";
-           boardGrid=boggle.boardToGrid(board);
-           //boardGrid = boggle.boardOfLetters();
         }
     }
+    else{
+               myBool = true;
+               //board = "FYCLIOMGORILHJHU";
+               //board ="ABDDRCSIIMINSETA";
+               //board="ABCDEFGHIJKLMNOP";
+               //boardGrid=boggle.boardToGrid(board);
+               boardGrid = boggle.boardOfLetters();
+            }
     clearConsole();
     cout << "It's your turn! "<<endl;
     boardPrinting(boggle);
@@ -87,21 +83,18 @@ void boardPrinting(Boggle boggle){
 
 void chooseWord(Boggle boggle){
 
-
-    string word = "";
-
+    string inputWord;
     int playerScore = 0;
 
     while(true){
         cout << "Type a word (or press Enter to end your turn): ";
-        getline(cin, word);
+        getline(cin, inputWord);
+        string word = toUpperCase(inputWord);
 
         if(word.empty())break;
+
         int minWordLenght = boggle.MIN_WORD_LENGTH;
         int lettersInWord = word.size();
-
-
-
         int wordsQuantity = boggle.playerWords.size();
         bool checkForUsedWords = false;
 
@@ -114,24 +107,45 @@ void chooseWord(Boggle boggle){
         if(checkForUsedWords){
              cout << "The word is already used! " << endl;
              boardPrinting(boggle);
+             cout<<endl;
         }else if(lettersInWord < minWordLenght){
-            cout << "The word must contain at least 4 letters! " << endl;
+            cout << "That word is not long enough. " << endl;
             boardPrinting(boggle);
+            cout<<endl;
         }else if(!Lexicon(boggle.DICTIONARY_FILE).contains(word)){
-            cout << "The word must be an english word! " << endl;
+            cout << "That word is not in the dictionary. " << endl;
             boardPrinting(boggle);
+            cout<<endl;
         }else if(!boggle.isWordOnBoard(word)){
             cout << "That word can't be formed on this board." << endl;
+            boardPrinting(boggle);
+            cout<<endl;
         }else{
             boggle.playerWords.add(word);
-            boardPrinting(boggle);
             playerScore += lettersInWord - 3;
-            cout << "Your words ("<< boggle.playerWords.size() <<"): " << boggle.playerWords.toString() << endl;
+            cout << "You found a new word! "<< word<<endl;
+            boardPrinting(boggle);
+            cout << endl << "Your words ("<< boggle.playerWords.size() <<"): " << boggle.playerWords.toString() << endl;
             cout << "Your score: ("<< playerScore <<")" << endl;
         }
     }
-    cout << "It's my turn!" << endl;
+
+    cout <<endl<< "It's my turn!" << endl;
     boggle.findWord();
+
+    cout << "My words ("<< boggle.aiWords.size() <<"): " << boggle.aiWords.toString() << endl;
+    cout << "My score: ("<< boggle.aiScore <<")" << endl;
+
+
+    if(boggle.aiScore > playerScore){
+
+        cout << "Ha ha ha, I destroyed you. Better luck next time, puny human! "<<endl;
+    }else{
+
+        cout << "WOW, you defeated me! Congratulations! "<< endl;
+
+    }
+
 }
 
 /*
