@@ -1,8 +1,9 @@
-// This is the second .h file you will edit
-// We have provided a skeleton for you,
-// but you must finish it as described in the spec.
-// Also remove these comments here and add your own, as well as on the members.
-// TODO: remove this comment header
+/*
+ *  The implements of the MyPriorityQueue data structure.
+ */
+
+//mohal172
+//albal207
 
 #ifndef MY_PRIORITY_QUEUE_H
 #define MY_PRIORITY_QUEUE_H
@@ -10,6 +11,7 @@
 #include "MyVector.h"
 #include "MyException.h"
 #include "math.h"
+#include "Event.h"
 
 
 template <typename T, typename C>
@@ -28,99 +30,70 @@ public:
     unsigned size() const;
 
 private:
-    // Other private members?
 
     int balanseFactor;
-
-    unsigned height;
-    unsigned treeCapasity;
+    void popRecursive(unsigned pos);
     unsigned numberOfElements;
 
-   // T* event;
-    //C* cmp;
     MyVector<T> nodes;
-    //C* <T* eventLeft , T* enevtRight> comparator;
-    //C (*cmp)( T const &, T const &);
     C cmp;
 
 };
 
+/*
+ * MyPriorityQueue creates an empty priorityQueue.
+*/
 template <typename T, typename C>
-MyPriorityQueue<T,C>::MyPriorityQueue()
-
-  //  :cmp(C())
-{
-
-
+MyPriorityQueue<T,C>::MyPriorityQueue(){
    numberOfElements = 0;
-   //cmp = new C();
-
-
-    //treeCapasity = 1;
-    //height = 0;
-    //nodes = new MyVector<T*>[treeCapasity];
-    //parentNode = new T[treeCapasity];
-
 }
 
+/*
+ * MyPriorityQueue clears the Vector used in the Queue.
+*/
 template <typename T, typename C>
 MyPriorityQueue<T,C>::~MyPriorityQueue(){
-   // if(!nodes.empty()) delete [] nodes;
-
     nodes.clear();
 }
 
+/*
+ * push adds an element to the vector in the right place.
+*/
 template <typename T, typename C>
 void MyPriorityQueue<T,C>::push(const T& t)
 
 {
-   // cout << "nodes[0]before: " << t->eventTime << endl;
-
-
     nodes.push_back(t);
-
-    //cout << "nodes[0]: " << nodes[0]->eventTime << endl;
-
-
-    //cout << "second: " << numberOfElements << endl;
-
     if(numberOfElements != 0){
-
         unsigned N = round((numberOfElements-1)/2);
-       // T newNode = t;
         unsigned nT =  numberOfElements;
 
-      //  cout << nodes[N]->eventTime<< "   "<<t->eventTime << endl;
-
-
+        // As long as the parent is bigger than the given element, swap there places.
         while(cmp(nodes[N],nodes[nT])){
-            // cout << "nodes[0]: " << nodes[0]->eventTime << endl;
-            //cout << "nodes[1]: " << nodes[1]->eventTime << endl;
-            //cout << "finally" << endl;
-            //T currNode = nodes[N];
-            //nodes[N] = nodes[nT];
-            //nodes[nT] = currNode;
 
-            // cout << "N beforee: " << N << endl;
             swap(nodes[N],nodes[nT]);
-            if(N==0)break;
+            if(N==0){
+                numberOfElements++;
+                return;}
             nT=N;
             N = round((N-1)/2);
-          //  cout << "N: " << N << endl;
-
         }
     }
     numberOfElements++;
 }
 
+/*
+ * top returns the first element of the Queue.
+*/
 template <typename T, typename C>
 T MyPriorityQueue<T,C>::top()const{
-   // cout << nodes[0] << endl;
-   // cout << nextEvent->eventTime << endl;
 
     if(!nodes.empty())return nodes[0];
 }
 
+/*
+ * pop removes the first element of the queue and reorder the queue.
+*/
 template <typename T, typename C>
 void MyPriorityQueue<T,C>::pop(){
     swap(nodes[0],nodes[numberOfElements-1]);
@@ -130,62 +103,54 @@ void MyPriorityQueue<T,C>::pop(){
     unsigned childLeft = 2*N + 1;
     unsigned childRight = 2*(N + 1);
 
+    // if there isn't a right child for the parent, make childRight equal to childLeft
     if(childRight >= numberOfElements){
         childRight = childLeft;
 
     }
 
     if (childLeft<numberOfElements){
-    //cout << "finally" << endl;
-    while(cmp(nodes[N],nodes[childLeft]) or cmp(nodes[N],nodes[childRight])){
 
-
+        // As long as there is a child that is smaller than the parent, swap thier places to the right place
+        while(cmp(nodes[N],nodes[childLeft]) or cmp(nodes[N],nodes[childRight])){
             if(cmp(nodes[childLeft],nodes[childRight])){
-               // cout << "finally" << endl;
                 swap(nodes[childRight],nodes[N]);
                 N = childRight;
                 childLeft = 2*N + 1;
                 childRight = 2*(N + 1);
             }else{
-               // cout << "finally else" << endl;
                  swap(nodes[childLeft],nodes[N]);
                  N = childLeft;
                  childLeft = 2*N + 1;
                  childRight = 2*(N + 1);
 
             }
-            if(childLeft >= numberOfElements)break;
+            if(childLeft >= numberOfElements)return;
             else if(childRight >= numberOfElements){
-                //N = round((N-1)/2);
-                //childLeft = 2*N + 1;
                 if(cmp(nodes[N],nodes[childLeft])){
                     swap(nodes[childLeft],nodes[N]);
-
-
-
                 }
-                break;
-
+                return;
             }
-
-    }}
-
-
-
-
-
+        }
+    }
 }
 
+/*
+ * empty checks if the queue is empty or not.
+*/
 template <typename T, typename C>
 bool MyPriorityQueue<T,C>::empty()const{
-
 
     return nodes.empty();
 }
 
+/*
+ * size returns the size of the queue
+*/
 template <typename T, typename C>
 unsigned MyPriorityQueue<T,C>::size()const{
-    cout << " blaaaaaaaaaaaaaaaaaa" << endl;
+
     return numberOfElements;
 }
 

@@ -20,9 +20,6 @@ const unsigned MIN_CATCHABLE_AGE = 550;
 const unsigned MIN_KEPT_AGE = 600;
 const unsigned LANDING = 70000;
 
-//vår kod
-//const unsigned LANDING = 12000;
-//const unsigned MIN_CATCHABLE_AGE = 550;
 
 // Simulation: duration and printing
 const unsigned SIMULATION_HORIZON=8000;

@@ -1,0 +1,16 @@
+Del A: Simulering och skörd
+
+eventQueue: är en Queue som innehåller alla event som ska utföras. Olika event utförs beroende på deras prioritet. eventQueue används mest i simulation.cpp specifikt i destruktorn, run och scheduleEvent funktioner. För destruktorn använder man eventQueue för att konstatera om det finns inga event som ska utföras därpå avsluta simulation. För run används eventQueue för att veta exakt vilken event den innehåller och utföra det. Medan för scheduleEvent så används eventQueue för att lägga till en event baserat på dess prioritet. Man kan se att scheduleEvent används mest i main och där tilläggs de olika event i eventQueue med hjälp av scheduleEvent.
+allTheFish: är vector som innehåller alla fiskar, en fisk (Fish) är en class som med hjälp av det man kan skapa en fisk som består av tid och förväntad livslängd. allTheFish används mest i simulation.cpp  specifikt på harvestTonnageNow och addFish funktioner. För harvestTonnageNow anävnder man allTheFish för att kunna identifiera om en fisk är fångad, död eller fortfarande lever, detta gör man genom att loopa genom allTheFish. För addFish använder man allTheFish för att lägga till en fisk till vectorn allTheFish. addFish används mest på event.cpp, specifikt på hatchEvent, där ifall en fisk födds, då tilläggs den till allTheFish med hjälp av addFish funktionen.
+
+Hypotes: Fiskbeståndet kan mycket möiljgt påverkas av LANDING och MIN_CATCHABLE_AGE. Om vi har en riktigt hög prodktion (LANDING) relativt till MIN_CATCHABLE_AGE kan det medföra till att fiskbeståndet kollapsar. Samma gäller för MIN_CATCHABLE_AGE, alltså om åldern är för liten kan det leda till att fiskbeståndet kollapsar eftersom fiskarna hinner inte växa upp.
+Experimentering gav oss följande par där fiskbeståndet inte kollapsade:
+1) LANDING är på 80000, medan MIN_CATCHABLE_AGE är på 500.
+2) LANDING är på 100000, medan MIN_CATCHABLE_AGE är på 600.
+3) LANDING är på 1000000, medan MIN_CATCHABLE_AGE är på 1990.
+
+Fish allokeras dynamiskt i minnet när den skapas, detta sker alltså på Event.cpp under funktionen hatchEvent, eftersom det är då en fisk föds och ska skapas. hatchEvent allokeras dynamiskt i minnet på simulation.cpp, vilket innebär att det är då fisken allokeras i minnet. Fish allokeras dynamiskt i minnet också på Simulation.cpp under funktionen harvestTonnageNow. Det finns två platser för när Fish befrias från minnet, den första platsen är när fisk dör och detta testat på harvestTonnageNow, i så fall ska fisken tas bort från minnet. Det andra är på spawnEvent och deathevent, och där testas om en fisk är fångad, i så fall den är död och ska tas bort från minnet.
+Det finns olika Event som allokeras dynamiskt i minnet, på Event.cpp så för varenda event som skapas (deathEvent, matureEvent, hatchEvent, spawnEvent, harvestEvent och printEvent) så allokeras den dynamiskt i minnet. Dessa event befrias sen från minnet i tur och ordning efter att en event har utförts, detta sker på Simulation.cpp under funktionen run().
+Valgrind testning har resulterat i inga problem med minnet.
+
+För att ha O(N) amorterade tids komplexitet på push_back så ändrade vi det så att capacity ska adderas med 1 istället för att fördublla capacity när listan är full. Detta gjorde att simuleringen blev mycket långsamt, vilket innebär att O(1) algoritmen är mycket snabbare och mycket mer effektiv.
