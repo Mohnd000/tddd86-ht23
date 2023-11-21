@@ -1,6 +1,10 @@
-// You will edit and turn in this CPP file.
-// Also remove these comments here and add your own.
-// TODO: remove this comment header and replace with your own
+/*
+ * boggleplay prints out introductory message about the game and
+ * then starts a loop that makes repeated calls to a function playOneGame.
+*/
+
+//albal207
+//mohal172
 
 #include <cstdlib>
 #include <iostream>
@@ -9,33 +13,32 @@
 #include "Boggle.h"
 #include "bogglemain.h"
 #include "strlib.h"
-
 #include "lexicon.h"
 #include <unordered_set>
-
 
 const string letters= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /*
  * Plays one game of Boggle using the given boggle game state object.
  */
 void playOneGame(Boggle& boggle) {
-    // TODO: implement this function (and add any other functions you like to help you)
 
     boardWriting(boggle);
     boggle.addToLex();
     chooseWord(boggle);
-
 }
 
-
+/*
+ * boardWriting asks if the player wants to make his own board, otherwise the computer creates it.
+ */
 void boardWriting(Boggle& boggle){
 
     bool myBool = false;
     string inputBoard;
     Grid<char> boardGrid;
     if (!yesOrNo("Do you want to generate a random board? (y/n)")){
-        while(!myBool){
 
+        // Iterate throght the game menu.
+        while(!myBool){
             cout <<"Type the 16 letters to appear on the board: ";
             myBool = true;
             getline(cin, inputBoard);
@@ -58,10 +61,6 @@ void boardWriting(Boggle& boggle){
     }
     else{
                myBool = true;
-               //board = "FYCLIOMGORILHJHU";
-               //board ="ABDDRCSIIMINSETA";
-               //board="ABCDEFGHIJKLMNOP";
-               //boardGrid=boggle.boardToGrid(board);
                boardGrid = boggle.boardOfLetters();
             }
     clearConsole();
@@ -69,6 +68,9 @@ void boardWriting(Boggle& boggle){
     boardPrinting(boggle);
 }
 
+/*
+ * boardPrinting changes board to a string and prints out for the player.
+ */
 void boardPrinting(Boggle boggle){
 
     stringstream board;
@@ -81,18 +83,18 @@ void boardPrinting(Boggle boggle){
     cout << board.str();
 }
 
+/*
+ * chooseWord lets the player choose a word and then decides if its a legitimate word or not.
+ */
 void chooseWord(Boggle boggle){
 
     string inputWord;
     int playerScore = 0;
-
     while(true){
         cout << "Type a word (or press Enter to end your turn): ";
         getline(cin, inputWord);
         string word = toUpperCase(inputWord);
-
         if(word.empty())break;
-
         int minWordLenght = boggle.MIN_WORD_LENGTH;
         int lettersInWord = word.size();
         int wordsQuantity = boggle.playerWords.size();
@@ -103,7 +105,6 @@ void chooseWord(Boggle boggle){
                 checkForUsedWords = true;
             }
         }
-
         if(checkForUsedWords){
              cout << "The word is already used! " << endl;
              boardPrinting(boggle);
@@ -129,21 +130,18 @@ void chooseWord(Boggle boggle){
             cout << "Your score: ("<< playerScore <<")" << endl;
         }
     }
-
     cout <<endl<< "It's my turn!" << endl;
-    boggle.findWord();
 
+    //Ai finds the remaning words and prints it out
+    boggle.findWord();
     cout << "My words ("<< boggle.aiWords.size() <<"): " << boggle.aiWords.toString() << endl;
     cout << "My score: ("<< boggle.aiScore <<")" << endl;
 
-
+    //Calculate the scores between the ai and the player.
     if(boggle.aiScore > playerScore){
-
         cout << "Ha ha ha, I destroyed you. Better luck next time, puny human! "<<endl;
     }else{
-
         cout << "WOW, you defeated me! Congratulations! "<< endl;
-
     }
 
 }

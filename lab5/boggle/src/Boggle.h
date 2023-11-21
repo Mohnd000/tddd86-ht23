@@ -1,8 +1,9 @@
-// This is the .h file you will edit and turn in.
-// We have provided a minimal skeleton for you,
-// but you must finish it as described in the spec.
-// Also remove these comments here and add your own, as well as on the members.
-// TODO: remove this comment header and replace it with your own
+/*
+ * The header file of boggle
+ */
+
+// albal207
+// mohal172
 
 #ifndef _boggle_h
 #define _boggle_h
@@ -25,6 +26,7 @@ using namespace std;
 class Boggle {
 
 public:
+    // things that will be used outside boggle.cpp
     const string DICTIONARY_FILE = "EnglishWords.dat";
     const int MIN_WORD_LENGTH = 4;
     const int BOARD_SIZE = 4;
@@ -39,6 +41,7 @@ public:
     Set<string> aiWords;
     int aiScore=0;
 private:
+    // things that will only be used outside in boggle.cpp
     void findNeighbours(const pair<int,int>  & index);
     void findWordRecursive(const pair<int,int> & index);
     string prefix;

@@ -27,14 +27,9 @@ using namespace std;
 
 int main() {
     intro();
-    //boardOfLetters();
-
 
     // play games repeatedly until user decides to quit
     Boggle boggle;
-
-   // cout << letters << endl;
-
 
     while (true) {
         playOneGame(boggle);
