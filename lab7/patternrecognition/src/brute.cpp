@@ -32,7 +32,7 @@
 //    QApplication a(argc, argv);
 
 //    // open file
-//    string filename = "input1600.txt";
+//    string filename = "input150.txt";
 //    ifstream input;
 //    input.open(filename);
 

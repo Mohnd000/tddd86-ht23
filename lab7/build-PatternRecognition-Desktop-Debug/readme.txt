@@ -11,15 +11,15 @@
    
       N       brute                       sortering
  ------------------------------------------------------------------
-    150     27        millisekunder             
-    200     70        millisekunder
-    300     226       millisekunder
-    400     529         millisekunder
-    800     4079        millisekunder
-   1600     32209       millisekunder
-   3200     257931      millisekunder
-   6400     
-  12800     
+    150     27   ms        			40 ms
+200     70   ms				75 ms
+    300     226  ms			
+    400     529   ms
+    800     4079  ms
+   1600     32209  ms
+   3200     257931  ms (visades inte)  
+   6400     (för långt att mäta)
+  12800     (för långt att mäta)
 
 
 /**********************************************************************

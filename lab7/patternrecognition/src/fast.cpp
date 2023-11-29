@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
 
     // open file
-    string filename = "grid6x6.txt";
+    string filename = "input12800.txt";
     ifstream input;
     input.open(filename);
 
@@ -67,6 +67,7 @@ int main(int argc, char *argv[]) {
     view->resize(view->sizeHint());
     view->setWindowTitle("Brute Force Pattern Recognition");
     view->show();
+
 
     auto begin = chrono::high_resolution_clock::now();
     map<double,vector<Point>>::iterator it;
