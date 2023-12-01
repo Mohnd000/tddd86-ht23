@@ -24,7 +24,7 @@
 Grid<double>* Node::s_world = nullptr;
 double (* Node::s_heuristicFunction)(Node* const from, Node* const to, const Grid<double>& world) = nullptr;
 
-Node::Node(string name, int row, int col, double gridValue) {
+Node::Node(string name, int row, int col, double gridValue){
     this->name = name;
     this->m_row = row;
     this->m_col = col;
@@ -39,7 +39,7 @@ Color Node::getColor() const {
 double Node::heuristic(Node* const other) const {
     if (s_world == nullptr || s_heuristicFunction == nullptr) {
         return 0.0;
-    } else {
+    }else{
         return s_heuristicFunction(const_cast<Node*>(this), const_cast<Node*>(other), *s_world);
     }
 }

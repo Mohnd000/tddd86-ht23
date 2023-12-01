@@ -1,15 +1,113 @@
-// This is the CPP file you will edit and turn in.
-// Also remove these comments here and add your own, along with
-// comments on every function and on complex code sections.
-// TODO: write comment header for this file; remove this comment
+/*
+ * This file contains four algorithms that finds the
+ * shortest path from a given start Node to an end node.
+*/
 
+// albal207
+// mohal172
 #include "costs.h"
 #include "trailblazer.h"
 #include "queue.h"
 #include "pqueue.h"
 
-// TODO: include any other headers you need; remove this comment
+
+bool allNeighboursVisted(BasicGraph& graph, Vertex* node);
+vector<Vertex*> create_path( Vertex* start, Vertex* end);
 using namespace std;
+
+/*
+ * Recusive DFS algorthim that returns the shortest path
+*/
+vector<Node *> depthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
+
+    vector<Vertex*> path;
+    vector<Vertex*> unexploredNodes;
+    start->visited=true;
+    start->setColor(GREEN);
+    path.push_back(start);
+
+    //Iterate throgh all the edges to a given start node
+    foreach (Edge * edge in graph.getEdgeSet(start)) {
+
+        // Get the neigbour from its edge
+        // And test if it's visited
+        // If not, mark it as visited check if it's end
+        Node *possibleNode = edge->finish;
+        if(!possibleNode->visited){
+            possibleNode->visited=true;
+            possibleNode->setColor(GREEN);
+            if (possibleNode==end){
+                path.push_back(possibleNode);
+                return path;
+            }
+
+            // Get the neigbours of the neigbour recursively and check if it's end
+            vector<Vertex*> updatedPath=depthFirstSearch(graph,possibleNode,end);
+            if (updatedPath.back()==end){
+                path.insert(path.end(),updatedPath.begin(),updatedPath.end());
+                graph.resetData();
+                return path;
+            }else{
+               possibleNode->setColor(GRAY);
+            }
+        }else if (allNeighboursVisted(graph,start)){
+
+            return path;
+        }
+    }
+    return path;
+}
+
+
+/*
+ * A functin that implemnts the breadth first search algorthim that returns the shortest path
+*/
+vector<Node *> breadthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
+
+    vector<Vertex*> search;
+    Queue<Node *> queue;
+    Node *possibleNode;
+    start->visited=true;
+    start->setColor(GREEN);
+    search.push_back(start);
+    Node *curr = start;
+
+    //iterate, as long as current (get from the queue )node is not end.
+    while (curr!=end){
+        search.push_back(curr);
+
+        //Iterate throgh all the edges to the current node
+        foreach (Edge * edge in graph.getEdgeSet(curr)){
+
+            // Get the neigbour from its edge
+            // And test if it's visited
+            // If not, mark it as visited, check if it's end
+            possibleNode = edge->finish;
+            if(!possibleNode->visited){
+                queue.enqueue(possibleNode);
+                possibleNode->visited=true;
+                possibleNode->setColor(YELLOW);
+                possibleNode->previous = curr;
+            }
+        }
+        // Using the queue to determine which node to look at
+        curr = queue.dequeue();
+        curr->setColor(GREEN);
+    }
+    search.push_back(end);
+    vector<Vertex*> path;
+
+
+    path = create_path(start,end);
+    graph.resetData();
+    return path;
+}
+
+
+/*
+ *  A functin that implemnts the dijkstras algorthim search that returns the shortest path
+*/
+
 
 //vector<Node *> depthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end){
 
@@ -44,90 +142,7 @@ using namespace std;
 //        round++;
 //    }
 
-
-vector<Node *> depthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
-    vector<Vertex*> path;
-    vector<Vertex*> unexploredNodes;
-
-    start->visited=true;
-    start->setColor(GREEN);
-    path.push_back(start);
-    bool check = true;
-
-    foreach (Edge * edge in graph.getEdgeSet(start)) {
-       // unexploredEdges.push_back(edge);
-        Node *possibleNode = edge->finish;
-        if(!possibleNode->visited){
-           // cout << "not visited node:" << *possibleNode << endl;
-            possibleNode->visited=true;
-            //edge->visited=true;
-            possibleNode->setColor(GREEN);
-            if (possibleNode==end){
-                path.push_back(possibleNode);
-                return path;
-            }
-            vector<Vertex*> updatedPath=depthFirstSearch(graph,possibleNode,end);
-            if (updatedPath.back()==end){
-                path.insert(path.end(),updatedPath.begin(),updatedPath.end());
-                graph.resetData();
-                return path;
-            }else{
-               possibleNode->setColor(GRAY);
-              // path.pop_back();
-            }
-        }else {
-            foreach (Edge * edge in graph.getEdgeSet(start)){
-                Node *checkNode = edge->finish;
-                if (!checkNode->visited){
-                    check=false;
-                }
-            }
-            if (check){
-                return path;
-            }
-        }
-    }
-    return path;
-}
-
-vector<Node *> breadthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
-
-    graph.resetData();
-    vector<Vertex*> search;
-    Queue<Node *> queue;
-    Node *possibleNode;
-    start->visited=true;
-    start->setColor(GREEN);
-    search.push_back(start);
-    Node *curr = start;
-    while (curr!=end){
-        search.push_back(curr);
-        foreach (Edge * edge in graph.getEdgeSet(curr)){
-            possibleNode = edge->finish;
-            if(!possibleNode->visited){
-                queue.enqueue(possibleNode);
-                possibleNode->visited=true;
-                possibleNode->setColor(YELLOW);
-                possibleNode->previous = curr;
-            }
-        }
-        curr = queue.dequeue();
-        curr->setColor(GREEN);
-    }
-    search.push_back(end);
-    vector<Vertex*> path;
-
-
-    while(end!=start){
-        path.push_back(end);
-        end=end->previous;
-    }
-    path.push_back(start);
-    return path;
-}
-
 vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end) {
-
 
     PriorityQueue<Vertex*> pQueue;
     vector<Vertex*> search;
@@ -137,9 +152,17 @@ vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end)
     search.push_back(start);
     Node *curr = start;
 
+    //iterate, as long as current (get from the PriorityQueue )node is not end.
     while (curr!=end){
         search.push_back(curr);
+
+        //Iterate throgh all the edges to the current node
         foreach (Edge * edge in graph.getEdgeSet(curr)){
+
+
+            // Get the neigbour from its edge
+            // And test if it's visited, if not compare it's cost
+            // Else, mark it as visited, check if it's end
             possibleNode = edge->finish;
             if(!possibleNode->visited){
                 possibleNode->cost = (curr->cost + edge->cost);
@@ -153,27 +176,104 @@ vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end)
                 possibleNode->previous = curr;
             }
         }
+
+        // Using the PriorityQueue to determine which node to look at
         curr = pQueue.dequeue();
         curr->setColor(GREEN);
     }
     search.push_back(end);
     vector<Vertex*> path;
 
-    while(end!=start){
-        path.push_back(end);
-        end=end->previous;
-    }
-    path.push_back(start);
-
+    path=create_path(start,end);
     graph.resetData();
     return path;
 }
 
+
+/*
+ * A functin that implemnts the A* algorthim search that returns the shortest path
+*/
 vector<Node *> aStar(BasicGraph& graph, Vertex* start, Vertex* end) {
-    // TODO: implement this function; remove these comments
-    //       (The function body code provided below is just a stub that returns
-    //        an empty vector so that the overall project will compile.
-    //        You should remove that code and replace it with your implementation.)
+
+    PriorityQueue<Vertex*> pQueue;
+    vector<Vertex*> search;
+    Node *possibleNode;
+    start->visited=true;
+    start->setColor(GREEN);
+    search.push_back(start);
+    Node *curr = start;
+
+    //iterate, as long as current (get from the PriorityQueue )node is not end.
+    while (curr!=end){
+        search.push_back(curr);
+
+        //Iterate throgh all the edges to the current node
+        foreach (Edge * edge in graph.getEdgeSet(curr)){
+
+            // Get the neigbour from its edge
+            // And test if it's visited, if not compare it's cost + the heuristic cost
+            // Else, mark it as visited, check if it's end
+            possibleNode = edge->finish;
+            if(!possibleNode->visited){
+                possibleNode->cost = (curr->cost + edge->cost);
+                double newCost = possibleNode->cost;
+                double heuristic = possibleNode->heuristic(end);
+                pQueue.enqueue(possibleNode,newCost+heuristic);
+                possibleNode->visited=true;
+                possibleNode->setColor(YELLOW);
+                possibleNode->previous = curr;
+            }else if((curr->cost + edge->cost) < possibleNode->cost){
+                possibleNode->cost = (curr->cost + edge->cost);
+                double newCost1 = possibleNode->cost;
+                double heuristic1 = possibleNode->heuristic(end);
+                pQueue.enqueue(possibleNode, newCost1+heuristic1);
+                possibleNode->previous = curr;
+            }
+        }
+        // Using the PriorityQueue to determine which node to look at
+        curr = pQueue.dequeue();
+        curr->setColor(GREEN);
+    }
+    search.push_back(end);
     vector<Vertex*> path;
+
+    path = create_path(start,end);
+    graph.resetData();
     return path;
 }
+
+
+
+/*
+ * A functin that recreate the path backwards from start to end
+*/
+vector<Vertex*> create_path( Vertex* start,  Vertex* end){
+
+    vector<Vertex*> path;
+    while(end!=start){
+        path.push_back(end);
+        end = end->previous;
+    }
+    path.push_back(start);
+
+    return path;
+
+}
+
+
+/*
+ * A functin that check if all the neighbours of a givin node is visited.
+*/
+bool allNeighboursVisted( BasicGraph& graph,  Vertex* node){
+
+    bool check = true;
+    foreach (Edge * edge in graph.getEdgeSet(node)){
+        Node *checkNode = edge->finish;
+        if (!checkNode->visited){
+            check=false;
+        }
+    }
+    return check;
+}
+
+

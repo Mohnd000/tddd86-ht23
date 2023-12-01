@@ -21,4 +21,5 @@ vector<Node*> dijkstrasAlgorithm(BasicGraph& graph, Node* start, Node* end);
 vector<Node*> aStar(BasicGraph& graph, Node* start, Node* end);
 
 
+
 #endif
